@@ -969,6 +969,23 @@ def tools_pages():
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
 
 
+CF_BEACON = """<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b88aaa4ac3c44849bfde12aff05c38d7"}'></script><!-- End Cloudflare Web Analytics -->"""
+
+
+def inject_analytics():
+    """Add the Cloudflare Web Analytics snippet to every HTML page (idempotent)."""
+    n = 0
+    for p in ROOT.rglob("*.html"):
+        if any(part in (".git", "node_modules", "blog-drafts") for part in p.parts):
+            continue
+        s = p.read_text(encoding="utf-8")
+        if "cloudflareinsights.com" in s or "</body>" not in s:
+            continue
+        p.write_text(s.replace("</body>", CF_BEACON + "\n</body>", 1), encoding="utf-8")
+        n += 1
+    return n
+
+
 if __name__ == "__main__":
     (ROOT / "database").mkdir(exist_ok=True)
     (ROOT / "database" / "index.html").write_text(database_page(), encoding="utf-8")
@@ -978,4 +995,5 @@ if __name__ == "__main__":
     peptides_pages()
     tools_pages()
     retrofit_nav_and_footer()
+    print("analytics added to", inject_analytics(), "pages")
     print("built database/index.html, index.html and refreshed nav/footer")
