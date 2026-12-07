@@ -16,9 +16,9 @@
     },
     "vortex": {
       "name": "Vortex Research",
-      "base": "https://vortexresearch.net/product/{h}/?ref=peppers",
+      "base": "https://vortexresearch.net/?ref=save40",
       "code": "SAVE40",
-      "codeNote": "Code SAVE40 at checkout",
+      "codeNote": "40% off with code SAVE40 at checkout",
       "review": ""
     }
   },
