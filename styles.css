@@ -2466,4 +2466,13 @@ th{background:var(--section-bg);font-weight:600}
   .db-stats{gap:22px}.db-search{flex-direction:column}
   main section{padding:26px 0!important}
 }
+
+/* grid layout for supplier/peptide card grids */
+.supplier-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:16px!important}
+.supplier-grid .card-link{display:block!important}
+.supplier-grid .card-link h3{margin:4px 0 6px}
+.supplier-grid .card-link p{font-size:.93rem;color:var(--text-muted);margin:0}
+.pep-card-img{display:block!important;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:12px;border:1px solid var(--border)}
+@media(max-width:900px){.supplier-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){.supplier-grid{grid-template-columns:1fr!important}}
 /* ===== END DESIGN REFRESH ===== */
