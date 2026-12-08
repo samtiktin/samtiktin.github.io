@@ -226,8 +226,8 @@ def database_page():
 
   <main>
     <section class="page-hero">
-      <div class="shell">
-        <div class="page-hero-card db-hero">
+      <div class="shell db-hero-split">
+        <div class="db-hero-main">
           <div class="eyebrow">Supplier database</div>
           <h1 class="page-title">Search the peptide supplier database</h1>
           <p>Compare {n} research peptide suppliers by compound, published COAs, price tier, shipping, and payment terms. Every listing links to a full review so you can see how we scored it.</p>
@@ -236,19 +236,15 @@ def database_page():
             <input id="db-q" class="input" type="search" placeholder="Search a supplier or compound, e.g. BPC-157, Amino Club" autocomplete="off">
           </form>
         </div>
-      </div>
-    </section>
-
-    <section class="db-sponsored" aria-label="Sponsored placement">
-      <div class="shell">
+        <aside class="db-hero-side" aria-label="Sponsored placement">
 {sponsored_slot()}
+        </aside>
       </div>
     </section>
 
     <section>
       <div class="shell db-layout">
-        <aside class="db-filters" aria-label="Filters">
-          <h2>Filters</h2>
+        <div class="db-filters" role="group" aria-label="Filters">
           <label>Compound
             <select id="db-compound"><option value="">Any</option>{opts}</select>
           </label>
@@ -270,8 +266,8 @@ def database_page():
             <select id="db-sort"><option value="rating">Our rating (high to low)</option><option value="name">Name (A to Z)</option><option value="price">Price (low to high)</option></select>
           </label>
           <button class="button button-ghost" type="button" id="db-reset">Reset filters</button>
-          <p class="tiny muted">Compound filters use the compounds each review highlights, not a supplier's full catalog. Open a review to see what else it carries.</p>
-        </aside>
+          <p class="tiny muted db-filter-note">Compound filters use the compounds each review highlights, not a supplier's full catalog. Open a review to see what else it carries.</p>
+        </div>
 
         <div class="db-results">
           <p class="db-count" id="db-count" aria-live="polite">Showing all {n} suppliers</p>
