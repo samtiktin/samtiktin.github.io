@@ -400,6 +400,23 @@ def home_page():
       </div>
     </section>
 
+    <section class="research-promise">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2>We do the research on peptide suppliers so you don&rsquo;t have to</h2>
+            <p>Every supplier in our database gets the same checks, and we write up what we find in plain language.</p>
+          </div>
+        </div>
+        <div class="promise-grid">
+          <div><strong>We read the lab reports</strong><p>We look at who ran each test, whether the report matches a batch, and whether purity, content, endotoxin and sterility are covered.</p></div>
+          <div><strong>We read the fine print</strong><p>Shipping, refunds, payment options and company details are compared side by side, so you can spot weak policies fast.</p></div>
+          <div><strong>We order when we can</strong><p>Where we have placed an order, we say so and report what arrived. Where we have not, we say that too.</p></div>
+        </div>
+        <p class="promise-link"><a href="/how-we-review-suppliers/">See how we review suppliers</a> &middot; <a href="/blog/peptide-supplier-red-flags-checklist/">Supplier red flags checklist</a></p>
+      </div>
+    </section>
+
     <section>
       <div class="shell">
         <div class="section-head reveal">

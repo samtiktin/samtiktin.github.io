@@ -2484,4 +2484,11 @@ th{background:var(--section-bg);font-weight:600}
 .db-sponsored-card .button-row{margin-top:auto;gap:6px;flex-wrap:wrap}
 .db-sponsored-card .button{padding:6px 12px!important;font-size:.85rem}
 @media(max-width:900px){.db-sponsored .shell{grid-template-columns:1fr!important}}
+/* research promise */
+.research-promise{border-top:1px solid var(--border)!important;border-bottom:1px solid var(--border)!important;background:var(--section-bg)!important}
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
+.promise-grid strong{display:block;color:var(--heading);margin-bottom:4px}
+.promise-grid p{margin:0;color:var(--text-muted);font-size:.95rem}
+.promise-link{margin:20px 0 0;font-size:.93rem}
+@media(max-width:800px){.promise-grid{grid-template-columns:1fr;gap:16px}}
 /* ===== END DESIGN REFRESH ===== */
