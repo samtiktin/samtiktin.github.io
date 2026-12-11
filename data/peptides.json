@@ -16,10 +16,17 @@
     },
     "vortex": {
       "name": "Vortex Research",
-      "base": "https://vortexresearch.net/?ref=save40",
+      "base": "https://vortexresearch.net/product/{h}/?ref=save40",
       "code": "SAVE40",
       "codeNote": "40% off with code SAVE40 at checkout",
       "review": ""
+    },
+    "veratis": {
+      "name": "Veratis",
+      "base": "https://veratisbio.com/r/VBONUS?to=/shop/{h}",
+      "code": "VBONUS",
+      "codeNote": "15% off with code VBONUS",
+      "review": "/suppliers/veratis/"
     }
   },
   "peptides": [
@@ -50,7 +57,8 @@
       "suppliers": {
         "iron": "bpc-157-10mg",
         "ngp": "bpc-157",
-        "vortex": "bpc-157-2"
+        "vortex": "bpc-157-2",
+        "veratis": "bpc-157-10mg"
       },
       "related": [
         "tb-500",
@@ -83,7 +91,8 @@
       "suppliers": {
         "iron": "tb-500-10mg",
         "ngp": "tb500",
-        "vortex": "tb-500"
+        "vortex": "tb-500",
+        "veratis": "tb-500-fragment-10mg"
       },
       "related": [
         "bpc-157",
@@ -120,7 +129,8 @@
       "suppliers": {
         "iron": "ghk-cu",
         "ngp": "ghk-cu",
-        "vortex": "ghk-cu"
+        "vortex": "ghk-cu",
+        "veratis": "ghk-cu-50mg"
       },
       "related": [
         "bpc-157",
@@ -157,7 +167,8 @@
       "suppliers": {
         "iron": "tesamorelin-10mg",
         "ngp": "tesamorelin",
-        "vortex": "tesamorelin"
+        "vortex": "tesamorelin",
+        "veratis": "tesamorelin-10mg"
       },
       "related": [
         "ipamorelin",
@@ -198,7 +209,8 @@
       "suppliers": {
         "iron": "ipamorelin-5mg",
         "ngp": "ipamorelin",
-        "vortex": "ipa"
+        "vortex": "ipa",
+        "veratis": "ipamorelin-10mg"
       },
       "related": [
         "cjc-1295",
@@ -235,7 +247,8 @@
       "suppliers": {
         "iron": "cjc-1295-10mg",
         "ngp": "cjc-no-dac",
-        "vortex": "cjc-ipa"
+        "vortex": "cjc-ipa",
+        "veratis": "cjc-1295-ipamorelin-10mg"
       },
       "vortexNote": "Vortex lists CJC-1295 (no DAC) only as a blend with ipamorelin.",
       "related": [
@@ -273,7 +286,8 @@
       "suppliers": {
         "iron": "mots-c-5mg",
         "ngp": "mots-c",
-        "vortex": "mots-c"
+        "vortex": "mots-c",
+        "veratis": "mots-c-10mg"
       },
       "related": [
         "ss-31",
@@ -310,7 +324,8 @@
       "suppliers": {
         "iron": "nad",
         "ngp": "nad",
-        "vortex": "nad"
+        "vortex": "nad",
+        "veratis": "nad-plus-500mg"
       },
       "related": [
         "mots-c",
@@ -421,7 +436,8 @@
       "suppliers": {
         "iron": "kpv",
         "ngp": "kpv",
-        "vortex": "kpv"
+        "vortex": "kpv",
+        "veratis": "kpv-10mg"
       },
       "related": [
         "ghk-cu",
@@ -458,7 +474,8 @@
       "suppliers": {
         "iron": "ss-31",
         "ngp": "ss-31",
-        "vortex": "ss-31"
+        "vortex": "ss-31",
+        "veratis": "ss-31-10mg"
       },
       "related": [
         "mots-c",
@@ -467,6 +484,350 @@
       "title": "SS-31 (Elamipretide): Research Guide, Structure Checks and COA",
       "h1": "SS-31: a research guide to elamipretide and its non-natural building blocks",
       "metaDesc": "SS-31 explained for researchers: how it relates to approved elamipretide, why D-arginine and Dmt matter on a certificate of analysis, and suppliers that list it."
+    },
+    {
+      "slug": "pt-141",
+      "name": "PT-141",
+      "also": "bremelanotide",
+      "type": "Cyclic melanocortin peptide",
+      "facts": [
+        [
+          "Length",
+          "7 residues, cyclic"
+        ],
+        [
+          "Formula",
+          "C50H68N14O10"
+        ],
+        [
+          "Approx. mass",
+          "about 1,025 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "A cyclic heptapeptide melanocortin receptor agonist, closely related to melanotan II. A pharmaceutical version exists as a prescription drug; research-grade material is a separate supply.",
+      "suppliers": {
+        "iron": "pt-141-10mg",
+        "ngp": "pt-141",
+        "veratis": "pt-141-10mg"
+      },
+      "related": [
+        "melanotan-2",
+        "kpv"
+      ],
+      "title": "PT-141 (Bremelanotide): What It Is and How to Read a COA",
+      "h1": "PT-141: a research guide to the melanocortin peptide and its documentation",
+      "metaDesc": "A research overview of PT-141 (bremelanotide): what it is, how it differs from melanotan II by one dalton, how to read a COA, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "melanotan-2",
+      "name": "Melanotan II",
+      "also": "MT-II, MT2, melanotan-2",
+      "type": "Cyclic melanocortin peptide",
+      "facts": [
+        [
+          "Length",
+          "7 residues, cyclic"
+        ],
+        [
+          "Formula",
+          "C50H69N15O9"
+        ],
+        [
+          "Approx. mass",
+          "about 1,024 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "A synthetic cyclic analog of alpha-MSH developed in academic research in the 1980s. Often confused with melanotan I and PT-141.",
+      "suppliers": {
+        "iron": "melanotan-ii-mt-2-10mg",
+        "ngp": "melanotan-ii-mt2",
+        "veratis": "melanotan-2-10mg",
+        "vortex": "melanotan-ii-10mg"
+      },
+      "related": [
+        "pt-141",
+        "kpv"
+      ],
+      "title": "Melanotan II: What It Is and How to Read a COA",
+      "h1": "Melanotan II: a research guide to the peptide and its documentation",
+      "metaDesc": "A research overview of melanotan II (MT-II): its origins, how it differs from melanotan I and PT-141, how to read a COA, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "epithalon",
+      "name": "Epithalon",
+      "also": "epitalon, Ala-Glu-Asp-Gly, AEDG",
+      "type": "Synthetic tetrapeptide",
+      "facts": [
+        [
+          "Length",
+          "4 amino acids"
+        ],
+        [
+          "Sequence",
+          "Ala-Glu-Asp-Gly"
+        ],
+        [
+          "Approx. mass",
+          "about 390 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "A four-amino-acid synthetic peptide derived from the pineal extract epithalamin, studied mainly by one research group in cell and animal work on ageing.",
+      "suppliers": {
+        "iron": "epitalon",
+        "ngp": "epithalon"
+      },
+      "related": [
+        "ghk-cu",
+        "kpv"
+      ],
+      "title": "Epithalon (Epitalon): What It Is and How to Read a COA",
+      "h1": "Epithalon: a research guide to the tetrapeptide and its documentation",
+      "metaDesc": "A research overview of epithalon (epitalon): its origin, what the research does and does not show, how to read a COA, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "dsip",
+      "name": "DSIP",
+      "also": "delta sleep-inducing peptide",
+      "type": "Neuropeptide",
+      "facts": [
+        [
+          "Length",
+          "9 amino acids"
+        ],
+        [
+          "Sequence",
+          "Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu"
+        ],
+        [
+          "Approx. mass",
+          "about 849 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "A nine-amino-acid peptide first isolated from rabbit blood in the 1970s, named for its effect on brain-wave patterns in animals. Its natural role remains unclear.",
+      "suppliers": {
+        "iron": "dsip",
+        "vortex": "dsip"
+      },
+      "related": [
+        "selank",
+        "semax"
+      ],
+      "title": "DSIP (Delta Sleep-Inducing Peptide): What It Is and How to Read a COA",
+      "h1": "DSIP: a research guide to delta sleep-inducing peptide and its documentation",
+      "metaDesc": "A research overview of DSIP: its 1970s discovery, why the evidence is mixed, how to read a COA, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "glutathione",
+      "name": "Glutathione",
+      "also": "GSH, L-glutathione, reduced glutathione",
+      "type": "Tripeptide antioxidant",
+      "facts": [
+        [
+          "Length",
+          "3 residues"
+        ],
+        [
+          "Sequence",
+          "gamma-Glu-Cys-Gly"
+        ],
+        [
+          "Approx. mass",
+          "about 307 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "A three-residue thiol found in nearly all cells, central to redox biology. Its reduced and oxidized forms behave differently, which matters for documentation.",
+      "suppliers": {
+        "iron": "l-glutathione-1500mg",
+        "ngp": "glutathione",
+        "veratis": "glutathione-1500mg",
+        "vortex": "glutathione"
+      },
+      "related": [
+        "nad",
+        "ss-31"
+      ],
+      "title": "Glutathione: What It Is and How to Read a COA",
+      "h1": "Glutathione: a research guide to the tripeptide and its documentation",
+      "metaDesc": "A research overview of glutathione (GSH): reduced versus oxidized forms, why oxidation matters for a vial, how to read a COA, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "5-amino-1mq",
+      "name": "5-Amino-1MQ",
+      "also": "5-amino-1-methylquinolinium",
+      "type": "Small-molecule NNMT inhibitor",
+      "facts": [
+        [
+          "Class",
+          "Small molecule, not a peptide"
+        ],
+        [
+          "Formula (cation)",
+          "C10H11N2+"
+        ],
+        [
+          "Approx. mass",
+          "about 159 Da (cation)"
+        ],
+        [
+          "Typical form",
+          "Powder or capsules"
+        ]
+      ],
+      "summary": "A small molecule studied as an inhibitor of the enzyme NNMT, mostly in cell and mouse experiments. It is sold alongside peptides but is not one.",
+      "suppliers": {
+        "iron": "5-amino-1mq",
+        "ngp": "5-amino-1mq",
+        "vortex": "5-amino-1mq"
+      },
+      "related": [
+        "nad",
+        "ss-31"
+      ],
+      "title": "5-Amino-1MQ: What It Is and How to Read a COA",
+      "h1": "5-Amino-1MQ: a research guide to the NNMT inhibitor and its documentation",
+      "metaDesc": "A research overview of 5-amino-1MQ: what it is, the NNMT research behind it, how to read a COA for a small molecule, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "kisspeptin",
+      "name": "Kisspeptin-10",
+      "also": "KP-10, KISS1 peptide, metastin fragment",
+      "type": "Neuropeptide fragment",
+      "facts": [
+        [
+          "Length",
+          "10 amino acids"
+        ],
+        [
+          "Sequence",
+          "YNWNSFGLRF-NH2"
+        ],
+        [
+          "Approx. mass",
+          "about 1,302 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "The ten-residue active fragment of kisspeptin, a signalling peptide encoded by the KISS1 gene and studied in reproductive endocrinology.",
+      "suppliers": {
+        "iron": "kisspeptin-10",
+        "ngp": "kisspeptin",
+        "vortex": "kisspeptin"
+      },
+      "related": [
+        "pt-141",
+        "ghk-cu"
+      ],
+      "title": "Kisspeptin-10: What It Is and How to Read a COA",
+      "h1": "Kisspeptin-10: a research guide to the KISS1 peptide and its documentation",
+      "metaDesc": "A research overview of kisspeptin-10: the KISS1 gene, the research context, how to read a COA and tell kisspeptin fragments apart, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "glow",
+      "name": "GLOW blend",
+      "also": "GLOW, glow peptide blend",
+      "type": "Multi-peptide research blend",
+      "facts": [
+        [
+          "Components",
+          "Commonly GHK-Cu, BPC-157 and TB-500"
+        ],
+        [
+          "Typical size",
+          "70 mg total"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ],
+        [
+          "Documents to check",
+          "Per-component content"
+        ]
+      ],
+      "summary": "A multi-peptide blend usually listing GHK-Cu, BPC-157 and TB-500 in one vial. Ratios and totals vary by supplier, so the certificate matters more than the name.",
+      "suppliers": {
+        "iron": "glow-70mg",
+        "ngp": "glow",
+        "veratis": "glow-10mg",
+        "vortex": "glow"
+      },
+      "related": [
+        "ghk-cu",
+        "bpc-157"
+      ],
+      "title": "GLOW Peptide Blend: What It Is and How to Read a COA",
+      "h1": "GLOW blend: a research guide to the multi-peptide blend and its documentation",
+      "metaDesc": "A research overview of the GLOW peptide blend: what is usually in it, why blends are harder to document, how to read a COA, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "klow",
+      "name": "KLOW blend",
+      "also": "KLOW, klow peptide blend",
+      "type": "Multi-peptide research blend",
+      "facts": [
+        [
+          "Components",
+          "Commonly GHK-Cu, BPC-157, TB-500 and KPV"
+        ],
+        [
+          "Typical size",
+          "80 mg total"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ],
+        [
+          "Documents to check",
+          "Per-component content"
+        ]
+      ],
+      "summary": "A multi-peptide blend usually described as the GLOW components plus KPV. Names, ratios and totals vary, so the certificate matters more than the label.",
+      "suppliers": {
+        "iron": "klow-80mg",
+        "ngp": "klow",
+        "veratis": "klow-80mg",
+        "vortex": "klow"
+      },
+      "related": [
+        "glow",
+        "kpv"
+      ],
+      "title": "KLOW Peptide Blend: What It Is and How to Read a COA",
+      "h1": "KLOW blend: a research guide to the four-peptide blend and its documentation",
+      "metaDesc": "A research overview of the KLOW peptide blend: what is usually in it, why blends are harder to document, how to read a COA, and suppliers that list it. Research use only.",
+      "date": "2026-12-10"
     }
   ]
 }

@@ -759,8 +759,9 @@ def peptides_pages():
         url = f"/peptides/{p['slug']}/"
         urls.append(url)
         frag = (ROOT / "data" / "peptide-pages" / f"{p['slug']}.html").read_text(encoding="utf-8")
-        for key, tok in (("iron", "IRON"), ("ngp", "NGP"), ("vortex", "VORTEX")):
-            frag = frag.replace("{{" + tok + "}}", esc(sup[key]["base"].format(h=p["suppliers"][key])))
+        for key, tok in (("iron", "IRON"), ("ngp", "NGP"), ("veratis", "VERATIS"), ("vortex", "VORTEX")):
+            if key in p["suppliers"]:
+                frag = frag.replace("{{" + tok + "}}", esc(sup[key]["base"].format(h=p["suppliers"][key])))
         frag = frag.replace("{{REL}}", REL_SP)
         toc_items = []
         def _id(m):
@@ -772,7 +773,7 @@ def peptides_pages():
         toc = "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in toc_items)
         buy = "".join(
             f'<a class="button button-ghost" href="{esc(sup[k]["base"].format(h=p["suppliers"][k]))}" target="_blank" rel="{REL_SP}">{esc(sup[k]["name"])}</a>'
-            for k in ("iron", "ngp", "vortex"))
+            for k in ("iron", "ngp", "veratis", "vortex") if k in p["suppliers"])
         aside = f'''<aside class="pep-aside">
           <div class="pep-aside-card">
             <div class="kicker">On this page</div>
@@ -786,7 +787,7 @@ def peptides_pages():
         </aside>'''
         desc = p["metaDesc"]
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"],
-              "description": desc, "mainEntityOfPage": SITE + url, "dateModified": "2026-10-25", "datePublished": "2026-10-25",
+              "description": desc, "mainEntityOfPage": SITE + url, "dateModified": p.get("date", "2026-10-25"), "datePublished": p.get("date", "2026-10-25"),
               "image": f"{SITE}/assets/peptides/{p['slug']}.svg",
               "author": {"@type": "Organization", "name": "PeptideSuppliers.org editorial team", "url": SITE + "/about/"},
               "publisher": {"@type": "Organization", "name": "PeptideSuppliers.org", "url": SITE + "/"}}
@@ -825,10 +826,11 @@ def peptides_pages():
 """ + tail
         (ROOT / "peptides" / p["slug"]).mkdir(exist_ok=True)
         (ROOT / "peptides" / p["slug"] / "index.html").write_text(page, encoding="utf-8")
+    PEP_DATES = {f"/peptides/{p['slug']}/": p.get("date", "2026-10-25") for p in ready}
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for u in urls:
         if SITE + u not in sm:
-            sm = sm.replace("</urlset>", f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>2026-10-25</lastmod>\n  </url>\n</urlset>")
+            sm = sm.replace("</urlset>", f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{PEP_DATES.get(u, '2026-10-25')}</lastmod>\n  </url>\n</urlset>")
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
 
 
