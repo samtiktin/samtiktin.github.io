@@ -511,7 +511,6 @@
       "summary": "A cyclic heptapeptide melanocortin receptor agonist, closely related to melanotan II. A pharmaceutical version exists as a prescription drug; research-grade material is a separate supply.",
       "suppliers": {
         "iron": "pt-141-10mg",
-        "ngp": "pt-141",
         "veratis": "pt-141-10mg"
       },
       "related": [
@@ -549,7 +548,6 @@
       "summary": "A synthetic cyclic analog of alpha-MSH developed in academic research in the 1980s. Often confused with melanotan I and PT-141.",
       "suppliers": {
         "iron": "melanotan-ii-mt-2-10mg",
-        "ngp": "melanotan-ii-mt2",
         "veratis": "melanotan-2-10mg",
         "vortex": "melanotan-ii-10mg"
       },
@@ -587,8 +585,7 @@
       ],
       "summary": "A four-amino-acid synthetic peptide derived from the pineal extract epithalamin, studied mainly by one research group in cell and animal work on ageing.",
       "suppliers": {
-        "iron": "epitalon",
-        "ngp": "epithalon"
+        "iron": "epitalon"
       },
       "related": [
         "ghk-cu",
@@ -662,7 +659,6 @@
       "summary": "A three-residue thiol found in nearly all cells, central to redox biology. Its reduced and oxidized forms behave differently, which matters for documentation.",
       "suppliers": {
         "iron": "l-glutathione-1500mg",
-        "ngp": "glutathione",
         "veratis": "glutathione-1500mg",
         "vortex": "glutathione"
       },
@@ -701,7 +697,6 @@
       "summary": "A small molecule studied as an inhibitor of the enzyme NNMT, mostly in cell and mouse experiments. It is sold alongside peptides but is not one.",
       "suppliers": {
         "iron": "5-amino-1mq",
-        "ngp": "5-amino-1mq",
         "vortex": "5-amino-1mq"
       },
       "related": [
@@ -739,7 +734,6 @@
       "summary": "The ten-residue active fragment of kisspeptin, a signalling peptide encoded by the KISS1 gene and studied in reproductive endocrinology.",
       "suppliers": {
         "iron": "kisspeptin-10",
-        "ngp": "kisspeptin",
         "vortex": "kisspeptin"
       },
       "related": [
@@ -777,7 +771,6 @@
       "summary": "A multi-peptide blend usually listing GHK-Cu, BPC-157 and TB-500 in one vial. Ratios and totals vary by supplier, so the certificate matters more than the name.",
       "suppliers": {
         "iron": "glow-70mg",
-        "ngp": "glow",
         "veratis": "glow-10mg",
         "vortex": "glow"
       },
@@ -816,7 +809,6 @@
       "summary": "A multi-peptide blend usually described as the GLOW components plus KPV. Names, ratios and totals vary, so the certificate matters more than the label.",
       "suppliers": {
         "iron": "klow-80mg",
-        "ngp": "klow",
         "veratis": "klow-80mg",
         "vortex": "klow"
       },
