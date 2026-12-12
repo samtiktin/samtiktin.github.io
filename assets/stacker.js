@@ -113,18 +113,27 @@
 
   function analyse() {
     var sel = state.map(function (s) { return byId[s]; });
-    var out = { dup: [], pairs: [], groups: {}, notes: [] };
+    var out = { dup: [], pairs: [], groups: {}, notes: [], edges: [] };
 
     Object.keys(CONTAINS).forEach(function (b) {
       if (!has(b)) return;
       CONTAINS[b].forEach(function (c) {
-        if (has(c)) out.dup.push(byId[c].name + ' is already an ingredient of ' + byId[b].name + ', so this stack counts it twice.');
+        if (has(c)) {
+          out.dup.push(byId[c].name + ' is already an ingredient of ' + byId[b].name + ', so this stack counts it twice.');
+          out.edges.push({ a: b, b: c, t: 'dup' });
+        }
       });
     });
-    if (has('glow') && has('klow')) out.dup.push('KLOW is GLOW plus KPV, so choosing both repeats every GLOW ingredient.');
+    if (has('glow') && has('klow')) {
+      out.dup.push('KLOW is GLOW plus KPV, so choosing both repeats every GLOW ingredient.');
+      out.edges.push({ a: 'glow', b: 'klow', t: 'dup' });
+    }
 
     PAIRS.forEach(function (p) {
-      if (has(p[0]) && has(p[1])) out.pairs.push({ a: byId[p[0]].name, b: byId[p[1]].name, text: p[2] });
+      if (has(p[0]) && has(p[1])) {
+        out.pairs.push({ a: byId[p[0]].name, b: byId[p[1]].name, text: p[2], sa: p[0], sb: p[1] });
+        out.edges.push({ a: p[0], b: p[1], t: 'rel' });
+      }
     });
 
     sel.forEach(function (i) { (out.groups[i.group] = out.groups[i.group] || []).push(i); });
@@ -142,6 +151,51 @@
     return c;
   }
 
+  /* ---------- visual helpers ---------- */
+  var GCOL = { repair: '#0f766e', gh: '#2563eb', melano: '#c2410c', mito: '#7c3aed', neuro: '#be185d', repro: '#b45309', aging: '#4d7c0f' };
+  var EVL = [
+    ['drug', 'Prescription analog exists'],
+    ['clinical', 'Human research or program'],
+    ['basic', 'Basic-science molecule'],
+    ['pre', 'Preclinical only'],
+    ['none', 'Product itself unstudied']
+  ];
+  function gcol(g) { return GCOL[g] || '#475569'; }
+
+  function evBar(ev, n) {
+    var seg = '', leg = '';
+    EVL.forEach(function (e) {
+      var k = ev[e[0]].length;
+      if (!k) return;
+      seg += '<div class="stk-seg stk-ev-' + e[0] + '" style="flex:' + k + '" title="' + esc(e[1]) + ': ' + k + '"><span>' + k + '</span></div>';
+      leg += '<li><i class="stk-dot stk-ev-' + e[0] + '"></i>' + esc(e[1]) + ' <b>' + k + '</b></li>';
+    });
+    return '<div class="stk-bar" role="img" aria-label="Evidence mix of the stack">' + seg + '</div><ul class="stk-legend">' + leg + '</ul>';
+  }
+
+  function network(sel, edges) {
+    var n = sel.length, W = 560, H = 400, cx = W / 2, cy = H / 2, rx = 175, ry = 135, pos = {};
+    sel.forEach(function (i, k) {
+      if (n === 1) { pos[i.slug] = { x: cx, y: cy, a: 0 }; return; }
+      var a = -Math.PI / 2 + (2 * Math.PI * k) / n;
+      pos[i.slug] = { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), a: a };
+    });
+    var s = '<svg class="stk-net" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Relationships between the compounds in your stack">';
+    edges.forEach(function (e) {
+      var p = pos[e.a], q = pos[e.b];
+      if (!p || !q) return;
+      s += '<line x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + q.x.toFixed(1) + '" y2="' + q.y.toFixed(1) + '" class="stk-edge stk-edge-' + e.t + '"/>';
+    });
+    sel.forEach(function (i) {
+      var p = pos[i.slug], cos = Math.cos(p.a), anchor = Math.abs(cos) < 0.25 ? 'middle' : (cos > 0 ? 'start' : 'end');
+      var dx = anchor === 'middle' ? 0 : (cos > 0 ? 15 : -15);
+      var dy = anchor === 'middle' ? (Math.sin(p.a) > 0 ? 26 : -16) : 4;
+      s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" fill="' + gcol(i.group) + '" stroke="#fff" stroke-width="2.5"/>' +
+        '<text x="' + (p.x + dx).toFixed(1) + '" y="' + (p.y + dy).toFixed(1) + '" text-anchor="' + anchor + '" class="stk-net-label">' + esc(i.name) + '</text>';
+    });
+    return s + '</svg>';
+  }
+
   /* ---------- results ---------- */
   function renderResults() {
     if (!state.length) {
@@ -153,31 +207,45 @@
     var areas = Object.keys(a.groups).length;
     var h = '';
 
-    h += '<div class="stk-card stk-summary"><h2>Breakdown for your stack</h2><p>' + sel.length + (sel.length === 1 ? ' compound' : ' compounds') +
-      ' across ' + areas + (areas === 1 ? ' research area' : ' research areas') + '. ';
-    var pre = ev.pre.length + ev.none.length;
-    h += pre + ' of ' + sel.length + ' rest on preclinical work or have no research on the product itself.</p></div>';
+    var weak = ev.pre.length + ev.none.length;
+    h += '<div class="stk-card stk-summary"><h2>Breakdown for your stack</h2>' +
+      '<div class="stk-tiles">' +
+      '<div class="stk-tile"><b>' + sel.length + '</b><span>' + (sel.length === 1 ? 'compound' : 'compounds') + '</span></div>' +
+      '<div class="stk-tile"><b>' + areas + '</b><span>research ' + (areas === 1 ? 'area' : 'areas') + '</span></div>' +
+      '<div class="stk-tile' + (a.pairs.length ? '' : ' is-zero') + '"><b>' + a.pairs.length + '</b><span>overlaps</span></div>' +
+      '<div class="stk-tile' + (a.dup.length ? ' is-warn' : ' is-zero') + '"><b>' + a.dup.length + '</b><span>repeated</span></div>' +
+      '<div class="stk-tile' + (weak ? ' is-warn' : ' is-zero') + '"><b>' + weak + '/' + sel.length + '</b><span>preclinical or unstudied</span></div></div>' +
+      '<h3 class="stk-sub">Evidence mix</h3>' + evBar(ev, sel.length) + '</div>';
 
     if (a.dup.length) {
       h += '<div class="stk-card stk-warn"><h3>Repeated ingredients</h3><ul>' + a.dup.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></div>';
     }
 
-    h += '<div class="stk-card"><h3>What each compound is studied for</h3><div class="stk-list">' + sel.map(function (i) {
-      return '<div class="stk-row"><div class="stk-row-head"><strong>' + esc(i.name) + '</strong><span class="stk-badge stk-ev-' + i.ev + '">' + esc(i.evLabel) + '</span></div>' +
+    h += '<div class="stk-card"><h3>What each compound is studied for</h3><div class="stk-cgrid">' + sel.map(function (i) {
+      return '<div class="stk-cc" style="--gc:' + gcol(i.group) + '"><div class="stk-cc-top"><img src="' + i.vial + '" alt="" width="34" height="56" loading="lazy">' +
+        '<div><strong>' + esc(i.name) + '</strong><span class="stk-area">' + esc(groupName[i.group] || '') + '</span>' +
+        '<span class="stk-badge stk-ev-' + i.ev + '">' + esc(i.evLabel) + '</span></div></div>' +
         '<p>' + esc(i.studied) + '</p><p class="stk-check"><span>Check on the COA:</span> ' + esc(i.check) + '</p>' +
         '<a class="stk-link" href="/peptides/' + i.slug + '/">Read the ' + esc(i.name) + ' guide</a></div>';
     }).join('') + '</div></div>';
 
-    h += '<div class="stk-card"><h3>Research areas covered</h3><ul>' + D.groups.filter(function (g) { return a.groups[g[0]]; }).map(function (g) {
-      var names = a.groups[g[0]].map(function (i) { return esc(i.name); }).join(', ');
-      var extra = a.groups[g[0]].length > 1 ? ' <span class="muted">Several compounds in one area: we are not aware of published work testing them together.</span>' : '';
-      return '<li><strong>' + esc(g[1]) + ':</strong> ' + names + extra + '</li>';
-    }).join('') + '</ul></div>';
+    h += '<div class="stk-card"><h3>Research areas covered</h3><div class="stk-areas">' + D.groups.filter(function (g) { return a.groups[g[0]]; }).map(function (g) {
+      var list = a.groups[g[0]];
+      return '<div class="stk-area-row" style="--gc:' + gcol(g[0]) + '"><div class="stk-area-name">' + esc(g[1]) + '</div>' +
+        '<div class="stk-area-chips">' + list.map(function (i) { return '<span>' + esc(i.name) + '</span>'; }).join('') + '</div>' +
+        (list.length > 1 ? '<div class="stk-area-note">' + list.length + ' compounds in one area. We are not aware of published work testing them together.</div>' : '') + '</div>';
+    }).join('') + '</div></div>';
 
-    if (a.pairs.length) {
-      h += '<div class="stk-card"><h3>Where they overlap or relate</h3><ul>' + a.pairs.map(function (p) {
-        return '<li><strong>' + esc(p.a) + ' and ' + esc(p.b) + '.</strong> ' + esc(p.text) + '</li>';
-      }).join('') + '</ul></div>';
+    if (sel.length > 1) {
+      h += '<div class="stk-card"><h3>How the compounds connect</h3>' + network(sel, a.edges) +
+        '<ul class="stk-legend stk-netkey"><li><i class="stk-line stk-edge-rel"></i>Related biology or commonly paired</li><li><i class="stk-line stk-edge-dup"></i>Repeated ingredient</li></ul>' +
+        '<ul class="stk-legend">' + D.groups.filter(function (g) { return a.groups[g[0]]; }).map(function (g) {
+          return '<li><i class="stk-dot" style="background:' + gcol(g[0]) + '"></i>' + esc(g[1]) + '</li>';
+        }).join('') + '</ul>' +
+        (a.pairs.length ? '<div class="stk-pairs">' + a.pairs.map(function (p) {
+          return '<div class="stk-pair"><strong>' + esc(p.a) + ' + ' + esc(p.b) + '</strong><p>' + esc(p.text) + '</p></div>';
+        }).join('') + '</div>' : '<p class="muted">No documented relationships between these compounds in our notes. Unconnected does not mean safe to combine; it means nothing is documented.</p>') +
+        '</div>';
     }
 
     h += '<div class="stk-card"><h3>Evidence snapshot</h3><ul>';
@@ -202,14 +270,18 @@
     }).filter(function (x) { return x.have.length; }).sort(function (x, y) { return y.have.length - x.have.length; });
     h += '<div class="stk-card"><h3>Where you can source these</h3>';
     if (vend.length) {
-      h += '<p>Vendors in our directory that list the compounds in your stack. Links are affiliate or sponsored links; we may earn a commission at no cost to you. See our <a href="/disclosure/">disclosure</a>.</p><div class="stk-vendors">';
-      vend.forEach(function (x) {
-        var all = x.have.length === sel.length;
-        h += '<div class="stk-vendor"><div class="stk-row-head"><strong>' + esc(x.v.name) + '</strong><span class="stk-badge ' + (all ? 'stk-ev-all' : 'stk-ev-part') + '">' +
-          (all ? 'Lists all ' + sel.length : 'Lists ' + x.have.length + ' of ' + sel.length) + '</span></div><div class="stk-vlinks">' +
-          x.have.map(function (i) { return '<a href="' + esc(D.links[i.slug][x.v.id]) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' + esc(i.name) + '</a>'; }).join('') + '</div></div>';
-      });
-      h += '</div>';
+      h += '<p>Vendors in our directory that list the compounds in your stack. Links are affiliate or sponsored links; we may earn a commission at no cost to you. See our <a href="/disclosure/">disclosure</a>.</p>' +
+        '<div class="stk-matrix-wrap"><table class="stk-matrix"><thead><tr><th>Compound</th>' +
+        vend.map(function (x) {
+          var all = x.have.length === sel.length;
+          return '<th>' + esc(x.v.name) + '<small class="' + (all ? 'is-all' : '') + '">' + x.have.length + ' of ' + sel.length + '</small></th>';
+        }).join('') + '</tr></thead><tbody>' +
+        sel.map(function (i) {
+          return '<tr><th scope="row">' + esc(i.name) + '</th>' + vend.map(function (x) {
+            var u = D.links[i.slug] && D.links[i.slug][x.v.id];
+            return u ? '<td class="yes"><a href="' + esc(u) + '" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="' + esc(i.name) + ' at ' + esc(x.v.name) + '">&#10003;</a></td>' : '<td class="no" aria-label="Not listed">&ndash;</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>';
     } else {
       h += '<p>None of our listed vendors carry these. Use the <a href="/database/">supplier database</a> to search more broadly.</p>';
     }
