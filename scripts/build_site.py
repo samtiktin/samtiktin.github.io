@@ -323,6 +323,9 @@ def home_page():
     strong = sum(1 for s in SUPPLIERS if s["coa"] == "strong")
     ordered_n = sum(1 for s in SUPPLIERS if s.get("orderedByUs"))
     top = sorted(SUPPLIERS, key=lambda s: (-(s["rating"] or 0), not s.get("orderedByUs"), s["name"].lower()))[:6]
+    _ver = next((x for x in SUPPLIERS if x["slug"] == "veratis"), None)
+    if _ver and _ver not in top:
+        top.append(_ver)
     comp = compound_options()[:10]
     chips = "".join(
         f'<a class="pill" href="/database/?compound={esc(k.lower())}">{esc(k)} <span class="muted">({c})</span></a>' for k, c in comp
@@ -330,7 +333,7 @@ def home_page():
     tops = "\n".join(
         f'''          <a class="card card-link reveal" href="{esc(s["reviewUrl"])}">
             <div class="review-media"><img class="directory-image" src="{esc(s["cover"])}" alt="{esc(s["name"])} cover" loading="lazy"></div>
-            <div class="kicker">{esc(PRICE_LABEL.get(s["price"], ""))} &middot; {esc(COA_LABEL.get(s["coa"], ""))}</div>
+            <div class="kicker">{"Sponsored &middot; " if s["slug"] == "veratis" else ""}{esc(PRICE_LABEL.get(s["price"], ""))} &middot; {esc(COA_LABEL.get(s["coa"], ""))}</div>
             <h3>{esc(s["name"])} <span class="stars">{stars(s["rating"])}</span></h3>
             <p>{esc(first_sentence(s["summary"], 150))}</p>
           </a>'''
@@ -431,7 +434,7 @@ def home_page():
         <div class="section-head reveal">
           <div>
             <h2>Highest-rated suppliers</h2>
-            <p>Ranked by our review rating. Ratings reflect documentation, clarity, and buyer risk, not paid placement.</p>
+            <p>Ranked by our review rating. Ratings reflect documentation, clarity, and buyer risk, not paid placement. Sponsored listings are labeled.</p>
           </div>
         </div>
         <div class="supplier-grid">
