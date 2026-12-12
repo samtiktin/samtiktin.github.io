@@ -7,6 +7,9 @@ and commit the generated database/index.html and index.html.
 """
 import html
 import json
+import sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+from stacker import stacker_page
 import re
 from pathlib import Path
 
@@ -876,6 +879,11 @@ def tools_pages():
         <h3>COA mass checker</h3>
         <p>Enter the mass from a certificate of analysis and see which compound it matches, including oxidation and look-alike forms.</p>
       </a>
+      <a class="card card-link" href="/tools/peptide-stack-explorer/">
+        <div class="kicker">Research explorer</div>
+        <h3>Peptide stack explorer</h3>
+        <p>Drag compounds into a stack to see what each is studied for, where they overlap, the evidence level and what documentation to check.</p>
+      </a>
     </div></div></section>
   </main>
 """ + tail
@@ -1012,6 +1020,7 @@ if __name__ == "__main__":
     blog_pages()
     peptides_pages()
     tools_pages()
+    stacker_page(ROOT, SITE, HEADER, FOOTER, nav, esc)
     retrofit_nav_and_footer()
     print("analytics added to", inject_analytics(), "pages")
     print("built database/index.html, index.html and refreshed nav/footer")

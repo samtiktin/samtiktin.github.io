@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peptide Stack Explorer: Compare Research Peptides Side by Side | PeptideSuppliers.org</title>
+  <meta name="description" content="Free tool: pick research peptides, build a stack, and see what each compound is studied for, where they overlap, the evidence level and what documentation to check. Research use only.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://peptidesuppliers.org/tools/peptide-stack-explorer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Peptide Stack Explorer: Compare Research Peptides Side by Side | PeptideSuppliers.org">
+  <meta property="og:description" content="Free tool: pick research peptides, build a stack, and see what each compound is studied for, where they overlap, the evidence level and what documentation to check. Research use only.">
+  <meta property="og:url" content="https://peptidesuppliers.org/tools/peptide-stack-explorer/">
+  <meta property="og:site_name" content="PeptideSuppliers.org">
+  <meta property="og:image" content="https://peptidesuppliers.org/og-image.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Peptide Stack Explorer", "url": "https://peptidesuppliers.org/tools/peptide-stack-explorer/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "PeptideSuppliers.org", "url": "https://peptidesuppliers.org/"}}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">PS</span>
+        <span class="brand-copy">
+          <strong>PeptideSuppliers.org</strong>
+          <span>The peptide supplier database</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/database/">Database</a>
+        <a href="/suppliers/">Suppliers</a>
+        <a href="/peptides/">Peptides</a>
+        <a href="/tools/" class="active">Tools</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero"><div class="shell"><div class="page-hero-card db-hero">
+      <div class="eyebrow"><a href="/tools/">Tools</a> &middot; Research explorer</div>
+      <h1 class="page-title">Peptide Stack Explorer</h1>
+      <p>Drag compounds into your stack, or tap to add them. You get a research breakdown: what each one is studied for, where they overlap, how strong the evidence is, and what documentation to ask for.</p>
+      <div class="notice stk-note"><strong>Research use only.</strong> This tool does not predict effects in people, and we do not give dosing, timing or human-use guidance. For almost every combination here, no published research tests them together.</div>
+    </div></div></section>
+    <section><div class="shell">
+      <div class="stk-layout">
+        <div class="stk-lib">
+          <label class="sr-only" for="stk-search">Search compounds</label>
+          <input id="stk-search" class="input" type="search" placeholder="Search compounds" autocomplete="off">
+          <div id="stk-library" class="stk-library"></div>
+        </div>
+        <div class="stk-stack">
+          <div class="stk-stack-head"><h2>Your stack</h2><span id="stk-count" class="muted"></span></div>
+          <div id="stk-drop" class="stk-drop" aria-label="Drop compounds here" aria-live="polite">
+            <p class="stk-empty">Drag compounds here, or click one on the left to add it.</p>
+          </div>
+          <div class="button-row">
+            <button class="button button-ghost" type="button" id="stk-clear">Clear stack</button>
+            <button class="button button-ghost" type="button" id="stk-share">Copy link to this stack</button>
+          </div>
+        </div>
+      </div>
+    </div></section>
+    <section><div class="shell"><div id="stk-results" class="stk-results" aria-live="polite"></div></div></section>
+    <section><div class="shell"><article class="post post-wide">
+      <h2>How to read this</h2>
+      <p>This is a reading aid, not advice. The breakdown draws on the same background as our <a href="/peptides/">peptide guides</a>. Evidence labels describe what the public literature contains: a "preclinical" label means cell or animal work, and a "prescription analog exists" label means a pharmaceutical version of a related molecule has been approved, which says nothing about research-grade vials. Nothing here is medical advice. See the <a href="/medical-disclaimer/">medical disclaimer</a> and our <a href="/how-we-review-suppliers/">review methodology</a>.</p>
+    </article></div></section>
+  </main>
+  <script>window.STACKER = {"groups": [["repair", "Tissue and skin biology"], ["gh", "Growth hormone axis"], ["melano", "Melanocortin system"], ["mito", "Mitochondria, energy and redox"], ["neuro", "Neuropeptides and stress"], ["repro", "Reproductive signalling"], ["aging", "Ageing and telomere biology"]], "items": [{"slug": "bpc-157", "name": "BPC-157", "type": "Synthetic pentadecapeptide", "group": "repair", "ev": "pre", "evLabel": "Preclinical, mostly rodent", "studied": "Tissue-repair and gut-protection models in rodents.", "check": "Mass about 1,419.5 Da; salt form and net peptide content.", "vial": "/assets/peptides/vial-bpc-157.svg"}, {"slug": "tb-500", "name": "TB-500", "type": "Thymosin beta-4 related peptide", "group": "repair", "ev": "pre", "evLabel": "Preclinical; identity varies", "studied": "Cell-migration and tissue-repair models linked to thymosin beta-4.", "check": "Which molecule it is: full-length (about 4,963 Da) or the short fragment (about 889 Da).", "vial": "/assets/peptides/vial-tb-500.svg"}, {"slug": "ghk-cu", "name": "GHK-Cu", "type": "Copper-binding tripeptide", "group": "repair", "ev": "pre", "evLabel": "Cell and tissue models", "studied": "Skin, wound-remodelling and gene-expression studies in cells and tissue models.", "check": "Copper content and ratio; about 403 Da as the copper complex.", "vial": "/assets/peptides/vial-ghk-cu.svg"}, {"slug": "tesamorelin", "name": "Tesamorelin", "type": "GHRH analog", "group": "gh", "ev": "drug", "evLabel": "Prescription analog exists", "studied": "Growth-hormone-releasing-hormone receptor signalling. A pharmaceutical version exists; research vials are a separate supply.", "check": "Confirm the modified N-terminus and net peptide content.", "vial": "/assets/peptides/vial-tesamorelin.svg"}, {"slug": "ipamorelin", "name": "Ipamorelin", "type": "Growth hormone secretagogue", "group": "gh", "ev": "pre", "evLabel": "Preclinical; not an approved drug", "studied": "Ghrelin-receptor (GHSR) signalling and growth hormone release in preclinical models.", "check": "Mass about 711.9 Da; confirm the Aib and D-amino-acid sequence.", "vial": "/assets/peptides/vial-ipamorelin.svg"}, {"slug": "cjc-1295", "name": "CJC-1295", "type": "GHRH analog", "group": "gh", "ev": "pre", "evLabel": "Not an approved drug", "studied": "GHRH-receptor signalling; sold with or without a half-life-extending DAC modification.", "check": "With DAC or without, and per-component content if it is a blend with ipamorelin.", "vial": "/assets/peptides/vial-cjc-1295.svg"}, {"slug": "mots-c", "name": "MOTS-c", "type": "Mitochondrial-derived peptide", "group": "mito", "ev": "pre", "evLabel": "Preclinical (cell, animal)", "studied": "A mitochondrial-derived peptide studied in metabolism and ageing models.", "check": "Mass about 2,174.6 Da; methionine oxidation (+16 Da) and test date.", "vial": "/assets/peptides/vial-mots-c.svg"}, {"slug": "nad", "name": "NAD+", "type": "Coenzyme (not a peptide)", "group": "mito", "ev": "basic", "evLabel": "Well-studied coenzyme", "studied": "A coenzyme in cellular energy metabolism and a substrate for sirtuin and PARP enzymes. Not a peptide.", "check": "Measured content in mg (about 663.4 Da) and water content.", "vial": "/assets/peptides/vial-nad.svg"}, {"slug": "semax", "name": "Semax", "type": "ACTH-derived heptapeptide", "group": "neuro", "ev": "pre", "evLabel": "Studied mainly in Russia", "studied": "An ACTH-fragment analog studied for neuronal and stress-response effects.", "check": "Mass about 813.9 Da; plain versus N-acetyl form.", "vial": "/assets/peptides/vial-semax.svg"}, {"slug": "selank", "name": "Selank", "type": "Tuftsin-derived heptapeptide", "group": "neuro", "ev": "pre", "evLabel": "Studied mainly in Russia", "studied": "A tuftsin analog studied for immune and anxiety-related signalling.", "check": "Mass about 751.9 Da; plain versus N-acetyl form.", "vial": "/assets/peptides/vial-selank.svg"}, {"slug": "kpv", "name": "KPV", "type": "alpha-MSH fragment tripeptide", "group": "melano", "ev": "pre", "evLabel": "Preclinical", "studied": "The tail fragment of alpha-MSH, studied in inflammation models in cells and mice.", "check": "Mass about 342.4 Da; counter-ion weight and amide versus acid ending.", "vial": "/assets/peptides/vial-kpv.svg"}, {"slug": "ss-31", "name": "SS-31", "type": "Mitochondria-targeted tetrapeptide", "group": "mito", "ev": "clinical", "evLabel": "Pharmaceutical form in development", "studied": "A mitochondria-targeted peptide; a pharmaceutical form, elamipretide, has been in clinical development.", "check": "The modified residues (D-Arg, dimethyl-Tyr), mass and net content.", "vial": "/assets/peptides/vial-ss-31.svg"}, {"slug": "pt-141", "name": "PT-141", "type": "Cyclic melanocortin peptide", "group": "melano", "ev": "drug", "evLabel": "Prescription analog exists", "studied": "A melanocortin receptor agonist; a pharmaceutical version is an approved prescription drug.", "check": "Mass about 1,025.2 Da versus melanotan II at 1,024.2 Da.", "vial": "/assets/peptides/vial-pt-141.svg"}, {"slug": "melanotan-2", "name": "Melanotan II", "type": "Cyclic melanocortin peptide", "group": "melano", "ev": "pre", "evLabel": "Not approved; regulator warnings", "studied": "A cyclic alpha-MSH analog acting on several melanocortin receptors.", "check": "Mass about 1,024.2 Da; confirm it is not PT-141 or melanotan I.", "vial": "/assets/peptides/vial-melanotan-2.svg"}, {"slug": "epithalon", "name": "Epithalon", "type": "Synthetic tetrapeptide", "group": "aging", "ev": "pre", "evLabel": "Cell and animal; no human trials", "studied": "Telomerase and ageing biology in cells and rodents, mostly from one research network.", "check": "Mass about 390.4 Da; look for iso-aspartate impurities.", "vial": "/assets/peptides/vial-epithalon.svg"}, {"slug": "dsip", "name": "DSIP", "type": "Neuropeptide", "group": "neuro", "ev": "pre", "evLabel": "Evidence mixed; mechanism unresolved", "studied": "A 1970s-discovered sleep-related peptide whose mechanism remains unresolved.", "check": "Mass about 848.8 Da; tryptophan oxidation peaks.", "vial": "/assets/peptides/vial-dsip.svg"}, {"slug": "glutathione", "name": "Glutathione", "type": "Tripeptide antioxidant", "group": "mito", "ev": "basic", "evLabel": "Well-studied in cell biology", "studied": "Cellular redox balance, the GSH/GSSG couple.", "check": "Reduced (about 307.3 Da) versus oxidised (about 612.6 Da) and a thiol assay.", "vial": "/assets/peptides/vial-glutathione.svg"}, {"slug": "5-amino-1mq", "name": "5-Amino-1MQ", "type": "Small-molecule NNMT inhibitor", "group": "mito", "ev": "pre", "evLabel": "Preclinical (mouse)", "studied": "Inhibition of the enzyme NNMT in cell and mouse metabolism studies. Not a peptide.", "check": "Salt form, NMR identity and residual solvents; cation near 159.1 Da.", "vial": "/assets/peptides/vial-5-amino-1mq.svg"}, {"slug": "kisspeptin", "name": "Kisspeptin-10", "type": "Neuropeptide fragment", "group": "repro", "ev": "clinical", "evLabel": "Academic human studies; not approved", "studied": "KISS1R signalling and the neurons that control gonadotropin-releasing hormone.", "check": "Mass about 1,302.4 Da; which kisspeptin fragment and an amide ending.", "vial": "/assets/peptides/vial-kisspeptin.svg"}, {"slug": "glow", "name": "GLOW blend", "type": "Multi-peptide research blend", "group": "repair", "ev": "none", "evLabel": "Blend itself unstudied", "studied": "A blend of three peptides (usually GHK-Cu, BPC-157, TB-500), each studied separately.", "check": "A measured amount for every component that reconciles with the label total.", "vial": "/assets/peptides/vial-glow.svg"}, {"slug": "klow", "name": "KLOW blend", "type": "Multi-peptide research blend", "group": "repair", "ev": "none", "evLabel": "Blend itself unstudied", "studied": "The GLOW ingredients plus KPV, each studied separately; the blend itself is unstudied.", "check": "A measured amount for every component, including the small KPV, that reconciles with the label.", "vial": "/assets/peptides/vial-klow.svg"}], "links": {"bpc-157": {"iron": "https://ironpeptides.is/product/bpc-157-10mg/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/bpc-157?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/bpc-157-2/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/bpc-157-10mg"}, "tb-500": {"iron": "https://ironpeptides.is/product/tb-500-10mg/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/tb500?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/tb-500/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/tb-500-fragment-10mg"}, "ghk-cu": {"iron": "https://ironpeptides.is/product/ghk-cu/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/ghk-cu?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/ghk-cu/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/ghk-cu-50mg"}, "tesamorelin": {"iron": "https://ironpeptides.is/product/tesamorelin-10mg/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/tesamorelin?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/tesamorelin/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/tesamorelin-10mg"}, "ipamorelin": {"iron": "https://ironpeptides.is/product/ipamorelin-5mg/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/ipamorelin?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/ipa/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/ipamorelin-10mg"}, "cjc-1295": {"iron": "https://ironpeptides.is/product/cjc-1295-10mg/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/cjc-no-dac?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/cjc-ipa/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/cjc-1295-ipamorelin-10mg"}, "mots-c": {"iron": "https://ironpeptides.is/product/mots-c-5mg/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/mots-c?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/mots-c/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/mots-c-10mg"}, "nad": {"iron": "https://ironpeptides.is/product/nad/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/nad?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/nad/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/nad-plus-500mg"}, "semax": {"iron": "https://ironpeptides.is/product/semax/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/semax?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/semax/?ref=save40"}, "selank": {"iron": "https://ironpeptides.is/product/selank/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/selank?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/selank/?ref=save40"}, "kpv": {"iron": "https://ironpeptides.is/product/kpv/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/kpv?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/kpv/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/kpv-10mg"}, "ss-31": {"iron": "https://ironpeptides.is/product/ss-31/?ref=ironman", "ngp": "https://nextgenpeps.com/shop/ss-31?ref=GENBONUS", "vortex": "https://vortexresearch.net/product/ss-31/?ref=save40", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/ss-31-10mg"}, "pt-141": {"iron": "https://ironpeptides.is/product/pt-141-10mg/?ref=ironman", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/pt-141-10mg"}, "melanotan-2": {"iron": "https://ironpeptides.is/product/melanotan-ii-mt-2-10mg/?ref=ironman", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/melanotan-2-10mg", "vortex": "https://vortexresearch.net/product/melanotan-ii-10mg/?ref=save40"}, "epithalon": {"iron": "https://ironpeptides.is/product/epitalon/?ref=ironman"}, "dsip": {"iron": "https://ironpeptides.is/product/dsip/?ref=ironman", "vortex": "https://vortexresearch.net/product/dsip/?ref=save40"}, "glutathione": {"iron": "https://ironpeptides.is/product/l-glutathione-1500mg/?ref=ironman", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/glutathione-1500mg", "vortex": "https://vortexresearch.net/product/glutathione/?ref=save40"}, "5-amino-1mq": {"iron": "https://ironpeptides.is/product/5-amino-1mq/?ref=ironman", "vortex": "https://vortexresearch.net/product/5-amino-1mq/?ref=save40"}, "kisspeptin": {"iron": "https://ironpeptides.is/product/kisspeptin-10/?ref=ironman", "vortex": "https://vortexresearch.net/product/kisspeptin/?ref=save40"}, "glow": {"iron": "https://ironpeptides.is/product/glow-70mg/?ref=ironman", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/glow-10mg", "vortex": "https://vortexresearch.net/product/glow/?ref=save40"}, "klow": {"iron": "https://ironpeptides.is/product/klow-80mg/?ref=ironman", "veratis": "https://veratisbio.com/r/VBONUS?to=/shop/klow-80mg", "vortex": "https://vortexresearch.net/product/klow/?ref=save40"}}, "vendors": [{"id": "iron", "name": "Iron Peptides"}, {"id": "ngp", "name": "Next Gen Peps"}, {"id": "veratis", "name": "Veratis"}, {"id": "vortex", "name": "Vortex Research"}]};</script>
+  <script src="/assets/stacker.js" defer></script>
+  <footer class="footer">
+    <div class="shell footer-row">
+      <span>&copy; 2026 PeptideSuppliers.org</span>
+      <div class="footer-links">
+        <a href="/database/">Database</a>
+        <a href="/suppliers/">Suppliers</a>
+        <a href="/peptides/">Peptides</a>
+        <a href="/tools/">Tools</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/blog/">Blog</a>
+        <a href="/business-services/">Business services</a>
+        <a href="/how-we-review-suppliers/">Methodology</a>
+        <a href="/about/">About</a>
+        <a href="/disclosure/">Disclosure</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/medical-disclaimer/">Medical disclaimer</a>
+        <a href="/contact/">Contact</a>
+        <a href="https://peptideforumhub.com/" target="_blank" rel="noopener noreferrer">Partner: Peptide Forum Hub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b88aaa4ac3c44849bfde12aff05c38d7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
