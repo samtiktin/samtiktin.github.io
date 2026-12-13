@@ -10,6 +10,7 @@ import json
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from stacker import stacker_page
+import homevis
 import re
 from pathlib import Path
 
@@ -329,6 +330,8 @@ def home_page():
     _ver = next((x for x in SUPPLIERS if x["slug"] == "veratis"), None)
     if _ver and _ver not in top:
         top.append(_ver)
+    _peps = json.loads((ROOT / "data" / "peptides.json").read_text(encoding="utf-8"))["peptides"]
+    _npep = len(_peps)
     comp = compound_options()[:10]
     chips = "".join(
         f'<a class="pill" href="/database/?compound={esc(k.lower())}">{esc(k)} <span class="muted">({c})</span></a>' for k, c in comp
@@ -382,44 +385,31 @@ def home_page():
 {HEADER.format(nav=nav("home"))}
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero vx-hero-sec">
       <div class="shell">
-        <div class="page-hero-card db-hero">
-          <div class="eyebrow">Independent reviews + hands-on orders</div>
-          <h1 class="page-title">Peptide Supplier Database: compare {n} suppliers</h1>
-          <p>Search {n} research peptide suppliers by compound, published COAs, price, and shipping. Every listing has a review, and we place real orders to check what suppliers actually send.</p>
-          <form class="db-search" action="/database/" method="get" role="search">
-            <label class="sr-only" for="home-q">Search suppliers or compounds</label>
-            <input id="home-q" class="input" name="q" type="search" placeholder="Search a supplier or compound, e.g. BPC-157, Amino Club">
-            <button class="button button-primary" type="submit">Search</button>
-          </form>
-          <div class="db-stats">
-            <div><strong>{n}</strong><span>suppliers listed</span></div>
-            <div><strong>{strong}</strong><span>publish COAs</span></div>
-            <div><strong>{ordered_n}</strong><span>orders we received</span></div>
+        <div class="page-hero-card db-hero vx-hero">
+          <div class="vx-hero-main">
+            <div class="eyebrow">Independent reviews + hands-on orders</div>
+            <h1 class="page-title">Peptide Supplier Database: compare {n} suppliers</h1>
+            <p>Search {n} research peptide suppliers by compound, published COAs, price, and shipping. Every listing has a review, and we place real orders to check what suppliers actually send.</p>
+            <form class="db-search" action="/database/" method="get" role="search">
+              <label class="sr-only" for="home-q">Search suppliers or compounds</label>
+              <input id="home-q" class="input" name="q" type="search" placeholder="Search a supplier or compound, e.g. BPC-157, Amino Club">
+              <button class="button button-primary" type="submit">Search</button>
+            </form>
+            <div class="db-stats vx-stats">
+              <div><strong>{n}</strong><span>suppliers listed</span></div>
+              <div><strong>{strong}</strong><span>publish COAs</span></div>
+              <div><strong>{ordered_n}</strong><span>orders we received</span></div>
+              <div><strong>{_npep}</strong><span>peptide guides</span></div>
+            </div>
           </div>
+          {homevis.hero_art()}
         </div>
       </div>
     </section>
 
-    <section class="research-promise">
-      <div class="shell">
-        <div class="section-head">
-          <div>
-            <h2>We do the research on peptide suppliers so you don&rsquo;t have to</h2>
-            <p>Every supplier in our database gets the same checks, and we write up what we find in plain language.</p>
-          </div>
-        </div>
-        <div class="promise-grid">
-          <div><strong>We read the lab reports</strong><p>We look at who ran each test, whether the report matches a batch, and whether purity, content, endotoxin and sterility are covered.</p></div>
-          <div><strong>We read the fine print</strong><p>Shipping, refunds, payment options and company details are compared side by side, so you can spot weak policies fast.</p></div>
-          <div><strong>We order when we can</strong><p>Where we have placed an order, we say so and report what arrived. Where we have not, we say that too.</p></div>
-        </div>
-        <p class="promise-link"><a href="/how-we-review-suppliers/">See how we review suppliers</a> &middot; <a href="/blog/peptide-supplier-red-flags-checklist/">Supplier red flags checklist</a></p>
-      </div>
-    </section>
-
-    <section>
+{homevis.explore(n, _npep)}{homevis.promise()}{homevis.areas(_peps)}{homevis.stack_cta()}    <section>
       <div class="shell">
         <div class="section-head reveal">
           <div>

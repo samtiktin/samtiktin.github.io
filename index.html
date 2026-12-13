@@ -45,24 +45,32 @@
   </header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero vx-hero-sec">
       <div class="shell">
-        <div class="page-hero-card db-hero">
-          <div class="eyebrow">Independent reviews + hands-on orders</div>
-          <h1 class="page-title">Peptide Supplier Database: compare 29 suppliers</h1>
-          <p>Search 29 research peptide suppliers by compound, published COAs, price, and shipping. Every listing has a review, and we place real orders to check what suppliers actually send.</p>
-          <form class="db-search" action="/database/" method="get" role="search">
-            <label class="sr-only" for="home-q">Search suppliers or compounds</label>
-            <input id="home-q" class="input" name="q" type="search" placeholder="Search a supplier or compound, e.g. BPC-157, Amino Club">
-            <button class="button button-primary" type="submit">Search</button>
-          </form>
-          <div class="db-stats">
-            <div><strong>29</strong><span>suppliers listed</span></div>
-            <div><strong>23</strong><span>publish COAs</span></div>
-            <div><strong>2</strong><span>orders we received</span></div>
+        <div class="page-hero-card db-hero vx-hero">
+          <div class="vx-hero-main">
+            <div class="eyebrow">Independent reviews + hands-on orders</div>
+            <h1 class="page-title">Peptide Supplier Database: compare 29 suppliers</h1>
+            <p>Search 29 research peptide suppliers by compound, published COAs, price, and shipping. Every listing has a review, and we place real orders to check what suppliers actually send.</p>
+            <form class="db-search" action="/database/" method="get" role="search">
+              <label class="sr-only" for="home-q">Search suppliers or compounds</label>
+              <input id="home-q" class="input" name="q" type="search" placeholder="Search a supplier or compound, e.g. BPC-157, Amino Club">
+              <button class="button button-primary" type="submit">Search</button>
+            </form>
+            <div class="db-stats vx-stats">
+              <div><strong>29</strong><span>suppliers listed</span></div>
+              <div><strong>23</strong><span>publish COAs</span></div>
+              <div><strong>2</strong><span>orders we received</span></div>
+              <div><strong>21</strong><span>peptide guides</span></div>
+            </div>
           </div>
+          <div class="vx-art" aria-hidden="true"><div class="vx-art-bg"></div><img class="vx-vial vx-vial-0" src="/assets/peptides/vial-bpc-157.svg" alt="" width="96" height="160" loading="eager"><img class="vx-vial vx-vial-1" src="/assets/peptides/vial-ghk-cu.svg" alt="" width="96" height="160" loading="eager"><img class="vx-vial vx-vial-2" src="/assets/peptides/vial-tb-500.svg" alt="" width="96" height="160" loading="eager"><img class="vx-vial vx-vial-3" src="/assets/peptides/vial-ipamorelin.svg" alt="" width="96" height="160" loading="eager"><img class="vx-vial vx-vial-4" src="/assets/peptides/vial-nad.svg" alt="" width="96" height="160" loading="eager"></div>
         </div>
       </div>
+    </section>
+
+    <section class="vx-explore">
+      <div class="shell"><div class="vx-tiles"><a class="vx-tile" style="--gc:#0f766e" href="/database/"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><strong>Supplier database</strong><span>Compare 29 suppliers by compound, COAs and price.</span><em aria-hidden="true">&rarr;</em></a><a class="vx-tile" style="--gc:#c2410c" href="/reviews/"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg></span><strong>Supplier reviews</strong><span>Full write-ups with ratings and what we checked.</span><em aria-hidden="true">&rarr;</em></a><a class="vx-tile" style="--gc:#2563eb" href="/peptides/"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.5 15h9"/></svg></span><strong>Peptide guides</strong><span>21 plain-language research guides.</span><em aria-hidden="true">&rarr;</em></a><a class="vx-tile" style="--gc:#7c3aed" href="/tools/peptide-stack-explorer/"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span><strong>Stack explorer</strong><span>Add compounds, see overlaps and evidence at a glance.</span><em aria-hidden="true">&rarr;</em></a><a class="vx-tile" style="--gc:#be185d" href="/blog/"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 7 3 3"/></svg></span><strong>Blog</strong><span>Buying guides, red flags and how to read a COA.</span><em aria-hidden="true">&rarr;</em></a></div></div>
     </section>
 
     <section class="research-promise">
@@ -73,12 +81,34 @@
             <p>Every supplier in our database gets the same checks, and we write up what we find in plain language.</p>
           </div>
         </div>
-        <div class="promise-grid">
-          <div><strong>We read the lab reports</strong><p>We look at who ran each test, whether the report matches a batch, and whether purity, content, endotoxin and sterility are covered.</p></div>
-          <div><strong>We read the fine print</strong><p>Shipping, refunds, payment options and company details are compared side by side, so you can spot weak policies fast.</p></div>
-          <div><strong>We order when we can</strong><p>Where we have placed an order, we say so and report what arrived. Where we have not, we say that too.</p></div>
-        </div>
+        <div class="vx-promise-grid"><div class="vx-promise" style="--gc:#0f766e"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span><strong>We read the lab reports</strong><p>We look at who ran each test, whether the report matches a batch, and whether purity, content, endotoxin and sterility are covered.</p></div><div class="vx-promise" style="--gc:#2563eb"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M6 20h12"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0L5 7Z"/><path d="m19 7-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg></span><strong>We read the fine print</strong><p>Shipping, refunds, payment options and company details are compared side by side, so you can spot weak policies fast.</p></div><div class="vx-promise" style="--gc:#c2410c"><span class="vx-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 9-5 9 5v8l-9 5-9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span><strong>We order when we can</strong><p>Where we have placed an order, we say so and report what arrived. Where we have not, we say that too.</p></div></div>
         <p class="promise-link"><a href="/how-we-review-suppliers/">See how we review suppliers</a> &middot; <a href="/blog/peptide-supplier-red-flags-checklist/">Supplier red flags checklist</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <h2>Browse peptides by research area</h2>
+            <p>Each guide covers what a compound is studied for, how strong the evidence is, and what to check on a certificate.</p>
+          </div>
+        </div>
+        <div class="vx-areas"><a class="vx-area" style="--gc:#0f766e" href="/peptides/#repair"><div class="vx-area-thumbs"><img src="/assets/peptides/vial-bpc-157.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-tb-500.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-ghk-cu.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-glow.svg" alt="" width="30" height="50"></div><strong>Tissue and skin biology</strong><span>BPC-157, TB-500, GHK-Cu, GLOW blend +1 more</span><em>5 guides</em></a><a class="vx-area" style="--gc:#2563eb" href="/peptides/#gh"><div class="vx-area-thumbs"><img src="/assets/peptides/vial-tesamorelin.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-ipamorelin.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-cjc-1295.svg" alt="" width="30" height="50"></div><strong>Growth hormone axis</strong><span>Tesamorelin, Ipamorelin, CJC-1295</span><em>3 guides</em></a><a class="vx-area" style="--gc:#c2410c" href="/peptides/#melano"><div class="vx-area-thumbs"><img src="/assets/peptides/vial-kpv.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-pt-141.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-melanotan-2.svg" alt="" width="30" height="50"></div><strong>Melanocortin system</strong><span>KPV, PT-141, Melanotan II</span><em>3 guides</em></a><a class="vx-area" style="--gc:#7c3aed" href="/peptides/#mito"><div class="vx-area-thumbs"><img src="/assets/peptides/vial-mots-c.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-nad.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-ss-31.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-glutathione.svg" alt="" width="30" height="50"></div><strong>Mitochondria, energy and redox</strong><span>MOTS-c, NAD+, SS-31, Glutathione +1 more</span><em>5 guides</em></a><a class="vx-area" style="--gc:#be185d" href="/peptides/#neuro"><div class="vx-area-thumbs"><img src="/assets/peptides/vial-semax.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-selank.svg" alt="" width="30" height="50"><img src="/assets/peptides/vial-dsip.svg" alt="" width="30" height="50"></div><strong>Neuropeptides and stress</strong><span>Semax, Selank, DSIP</span><em>3 guides</em></a><a class="vx-area" style="--gc:#b45309" href="/peptides/#repro"><div class="vx-area-thumbs"><img src="/assets/peptides/vial-kisspeptin.svg" alt="" width="30" height="50"></div><strong>Reproductive signalling</strong><span>Kisspeptin-10</span><em>1 guide</em></a><a class="vx-area" style="--gc:#4d7c0f" href="/peptides/#aging"><div class="vx-area-thumbs"><img src="/assets/peptides/vial-epithalon.svg" alt="" width="30" height="50"></div><strong>Ageing and telomere biology</strong><span>Epithalon</span><em>1 guide</em></a></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <div class="vx-cta">
+          <div class="vx-cta-text">
+            <div class="vx-cta-kicker">Free research tool</div>
+            <h2>Peptide Stack Explorer</h2>
+            <p>Drag compounds into a stack and see what each is studied for, where they overlap, how strong the evidence is and which documents to check. Research information only, never dosing or predictions.</p>
+            <a class="button vx-cta-btn" href="/tools/peptide-stack-explorer/">Open the explorer</a>
+          </div>
+          <div class="vx-cta-art" aria-hidden="true"><img src="/assets/peptides/vial-glow.svg" alt="" width="64" height="106"><img src="/assets/peptides/vial-pt-141.svg" alt="" width="64" height="106"><img src="/assets/peptides/vial-tesamorelin.svg" alt="" width="64" height="106"><img src="/assets/peptides/vial-mots-c.svg" alt="" width="64" height="106"></div>
+        </div>
       </div>
     </section>
 
