@@ -139,6 +139,7 @@ def card(s):
               </div>
             </div>
             <p class="db-summary">{esc(first_sentence(s["summary"]))}</p>
+            {homevis.db_meter(s)}
             <div class="db-badges">{"".join(badges)}</div>
             <div class="db-compounds">{chips}</div>
             {pay}{reviewed}{code}
@@ -623,9 +624,7 @@ def blog_pages():
     </section>
     <section>
       <div class="shell">
-        <div class="supplier-grid">
-{items}
-        </div>
+        {homevis.blog_index(posts)}
       </div>
     </section>
   </main>
@@ -651,6 +650,7 @@ def blog_pages():
       <div class="shell">
         <div class="page-hero-card db-hero">
           <div class="eyebrow"><a href="/blog/">Blog</a> &middot; {esc(x["dateLabel"])}</div>
+          <div style="margin-bottom:8px">{homevis.post_meta(x)}</div>
           <h1 class="page-title">{esc(x["h1"])}</h1>
           <p class="byline tiny muted">By the PeptideSuppliers.org editorial team &middot; <a href="/how-we-review-suppliers/">How we review</a></p>
         </div>
@@ -661,6 +661,7 @@ def blog_pages():
         <article class="post">
 {body}
         </article>
+        {homevis.post_cta()}
       </div>
     </section>
   </main>
@@ -722,31 +723,7 @@ def peptides_pages():
                "A directory of commonly searched research peptides with in-depth overviews, documentation guidance and supplier links. Research use only.",
                "/peptides/") + f"""
   <main>
-    <section class="page-hero">
-      <div class="shell">
-        <div class="page-hero-card db-hero">
-          <div class="eyebrow">Peptide directory</div>
-          <h1 class="page-title">Research peptides: what they are and where to find them</h1>
-          <p>In-depth guides to commonly searched compounds: what each one is, what to look for on a certificate of analysis, and links to suppliers we list. For laboratory research only. Supplier links on these pages are affiliate links; see our <a href="/disclosure/">disclosure</a>.</p>
-        </div>
-      </div>
-    </section>
-    <section>
-      <div class="shell">
-        <div class="supplier-grid">
-{cards}
-        </div>
-        <article class="post post-wide" id="checklist" style="margin-top:32px;">
-          <h2>The batch-record checklist for any peptide</h2>
-          <p>Whichever compound you are looking at, these are the documents worth having before you trust a vial:</p>
-          <ul>
-{checklist}
-          </ul>
-          <p>More on our approach in <a href="/how-we-review-suppliers/">how we review suppliers</a>. Looking for more suppliers? Use the <a href="/database/">supplier database</a> and filter by compound.</p>
-        </article>
-      </div>
-    </section>
-  </main>
+{homevis.hub_body(ready, checklist)}  </main>
 """ + tail
     (ROOT / "peptides").mkdir(exist_ok=True)
     (ROOT / "peptides" / "index.html").write_text(hub, encoding="utf-8")
@@ -805,6 +782,7 @@ def peptides_pages():
             </div>
             <img class="pep-hero-img" src="/assets/peptides/cover-{p["slug"]}.svg" alt="{esc(p["name"])} cover illustration" width="640" height="360">
           </div>
+          {homevis.pep_panel(p, peps)}
         </div>
       </div>
     </section>
@@ -863,19 +841,7 @@ def tools_pages():
       <h1 class="page-title">Tools for reading peptide documentation</h1>
       <p>Free, no sign-up. These tools help you check supplier paperwork. We do not build dosing or reconstitution tools.</p>
     </div></div></section>
-    <section><div class="shell"><div class="supplier-grid">
-      <a class="card card-link" href="/tools/coa-mass-check/">
-        <div class="kicker">COA tool</div>
-        <h3>COA mass checker</h3>
-        <p>Enter the mass from a certificate of analysis and see which compound it matches, including oxidation and look-alike forms.</p>
-      </a>
-      <a class="card card-link" href="/tools/peptide-stack-explorer/">
-        <div class="kicker">Research explorer</div>
-        <h3>Peptide stack explorer</h3>
-        <p>Drag compounds into a stack to see what each is studied for, where they overlap, the evidence level and what documentation to check.</p>
-      </a>
-    </div></div></section>
-  </main>
+""" + homevis.tools_section() + """  </main>
 """ + tail
     (ROOT / "tools" / "index.html").write_text(hub, encoding="utf-8")
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "COA Mass Checker", "url": SITE + "/tools/coa-mass-check/",
@@ -1007,6 +973,7 @@ if __name__ == "__main__":
     (ROOT / "database" / "index.html").write_text(database_page(), encoding="utf-8")
     (ROOT / "index.html").write_text(home_page(), encoding="utf-8")
     suppliers_hub()
+    homevis.apply_scorecards(ROOT, SUPPLIERS)
     blog_pages()
     peptides_pages()
     tools_pages()
