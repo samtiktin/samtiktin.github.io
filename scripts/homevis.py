@@ -321,3 +321,19 @@ def post_meta(x):
 
 def post_cta():
     return '''<div class="vx-postcta"><div><strong>Put this into practice</strong><p>Compare suppliers side by side, then check any certificate against what you expect.</p></div><div class="vx-postcta-btns"><a class="button button-primary" href="/database/">Open the database</a><a class="button button-ghost" href="/tools/coa-mass-check/">COA mass checker</a></div></div>'''
+
+
+def pep_feature(p, sup, rel):
+    """One featured vendor shown at the top of each peptide page."""
+    for key in ("veratis", "iron", "vortex", "ngp"):
+        if key in p["suppliers"]:
+            break
+    else:
+        return ""
+    v = sup[key]
+    url = _esc(v["base"].format(h=p["suppliers"][key]))
+    label = "Sponsored supplier" if key == "veratis" else "Featured supplier"
+    note = v.get("codeNote") or ""
+    review = f' <a href="{v["review"]}">Read our review</a>.' if v.get("review") else ""
+    code = f"<span class=\"vx-feat-code\">{_esc(note)}</span>" if note else ""
+    return f'''<div class="vx-feature"><div class="vx-feat-k">{label}</div><div class="vx-feat-main"><div><strong>{_esc(v["name"])}</strong> lists {_esc(p["name"])}. {code}</div><a class="button button-primary" href="{url}" target="_blank" rel="sponsored nofollow noopener noreferrer">View {_esc(p["name"])} at {_esc(v["name"])}</a></div><p class="vx-feat-note">Affiliate link; we may earn a commission at no cost to you.{review} <a href="/disclosure/">Disclosure</a>. Research use only.</p></div>'''

@@ -783,6 +783,7 @@ def peptides_pages():
             <img class="pep-hero-img" src="/assets/peptides/cover-{p["slug"]}.svg" alt="{esc(p["name"])} cover illustration" width="640" height="360">
           </div>
           {homevis.pep_panel(p, peps)}
+          {homevis.pep_feature(p, sup, REL_SP)}
         </div>
       </div>
     </section>

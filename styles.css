@@ -2757,4 +2757,29 @@ th{background:var(--section-bg);font-weight:600}
 .vx-postcta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:34px 0 0;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#f3faf9,#eef2fb);border:1px solid var(--border)}
 .vx-postcta p{margin:4px 0 0;color:var(--text-muted);font-size:.92rem}
 .vx-postcta-btns{display:flex;flex-wrap:wrap;gap:8px}
+/* peptide page: centered layout + featured vendor */
+.pep-hero{grid-template-columns:1fr!important;text-align:center;justify-items:center;gap:18px!important}
+.pep-hero .pep-hero-img{max-width:440px;order:-1}
+.pep-hero p{margin-left:auto;margin-right:auto;max-width:62ch}
+.vx-panel{max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.vx-panel-head,.vx-panel-foot,.vx-rels{justify-content:center}
+.vx-facts{text-align:center}
+.vx-feature{max-width:760px;margin:16px auto 0;padding:16px 20px;border-radius:12px;background:linear-gradient(135deg,#eef7f6,#f4f0fb);border:1px solid var(--border);text-align:center}
+.vx-feat-k{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--accent)}
+.vx-feat-main{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:6px}
+.vx-feat-main>div{font-size:.95rem}
+.vx-feat-code{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:600;margin-left:4px}
+.vx-feat-note{margin:8px 0 0!important;font-size:.76rem;color:var(--text-muted)}
+.pep-layout{display:flex!important;flex-direction:column;max-width:820px;margin:0 auto;gap:22px}
+.pep-layout .post.post-wide{width:100%}
+.pep-aside{display:contents}
+.pep-aside-card:first-child{display:block!important;order:-1;text-align:center}
+.pep-aside-card:last-child{order:1;text-align:center}
+.pep-aside-card .kicker{text-align:center}
+.pep-toc{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;list-style:none;padding:0;margin:8px 0 0}
+.pep-toc li{margin:0}
+.pep-buy{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pep-layout .post.post-wide h2{text-align:center}
+.pep-layout .post.post-wide .pep-vial{margin-left:auto;margin-right:auto;float:none;text-align:center}
+.pep-layout .post.post-wide figure{margin:16px auto}
 /* ===== END DESIGN REFRESH ===== */
