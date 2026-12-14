@@ -2782,4 +2782,14 @@ th{background:var(--section-bg);font-weight:600}
 .pep-layout .post.post-wide h2{text-align:center}
 .pep-layout .post.post-wide .pep-vial{margin-left:auto;margin-right:auto;float:none;text-align:center}
 .pep-layout .post.post-wide figure{margin:16px auto}
+/* directory hub: centered */
+.vx-jumps{justify-content:center}
+.vx-hub-sec h2{justify-content:center;text-align:center}
+.vx-pcard{text-align:center;border-left:1px solid var(--border);border-top:5px solid var(--gc);align-items:center}
+.vx-pcard-top{flex-direction:column;text-align:center}
+.vx-pgrid{justify-items:stretch}
+.page-hero-card:has(.vx-jumps){text-align:center}
+.page-hero-card:has(.vx-jumps) p{margin-left:auto;margin-right:auto;max-width:64ch}
+#checklist{max-width:760px;margin-left:auto;margin-right:auto}
+#checklist h2{text-align:center}
 /* ===== END DESIGN REFRESH ===== */
