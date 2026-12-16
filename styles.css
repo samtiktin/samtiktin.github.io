@@ -2792,4 +2792,49 @@ th{background:var(--section-bg);font-weight:600}
 .page-hero-card:has(.vx-jumps) p{margin-left:auto;margin-right:auto;max-width:64ch}
 #checklist{max-width:760px;margin-left:auto;margin-right:auto}
 #checklist h2{text-align:center}
+/* supplier finder */
+.fnd-hero{text-align:center}
+.fnd-hero p{margin-left:auto;margin-right:auto;max-width:62ch}
+.fnd-app{max-width:760px;margin:0 auto}
+.fnd-progress{height:8px;border-radius:999px;background:#e6ebf0;overflow:hidden;margin-bottom:16px}
+.fnd-progress i{display:block;height:100%;background:linear-gradient(90deg,#0f766e,#3b82a0);border-radius:999px;transition:width .3s}
+.fnd-card{border:1px solid var(--border);border-top:5px solid var(--accent);border-radius:14px;background:#fff;padding:26px 28px;text-align:center}
+.fnd-card h2{margin:6px 0 4px;font-size:1.45rem}
+.fnd-count{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--accent)}
+.fnd-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0 6px}
+.fnd-opt{display:flex;align-items:center;gap:10px;text-align:left;padding:13px 15px;border:1.5px solid var(--border);border-radius:11px;background:#fff;font:inherit;font-weight:600;color:var(--heading);cursor:pointer;transition:border-color .12s,background .12s}
+.fnd-opt:hover{border-color:var(--accent)}
+.fnd-opt.is-on{border-color:var(--accent);background:#eaf6f4}
+.fnd-tick{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #c5cdd6;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff}
+.fnd-opt.is-on .fnd-tick{background:var(--accent);border-color:var(--accent)}
+.fnd-skip{margin:6px 0 0!important}
+.fnd-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.fnd-nav .button[disabled]{opacity:.45;cursor:not-allowed}
+.fnd-sum{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:12px;background:linear-gradient(135deg,#eef7f6,#f4f0fb);border:1px solid var(--border);margin-bottom:16px}
+.fnd-sum strong{display:block;font-size:1.1rem;color:var(--heading)}
+.fnd-sum span{font-size:.84rem;color:var(--text-muted)}
+.fnd-sum-btns{display:flex;gap:8px;flex-wrap:wrap}
+.fnd-res{display:flex;gap:16px;padding:20px;border:1px solid var(--border);border-radius:14px;background:#fff;margin-bottom:14px}
+.fnd-res.is-top{border-color:var(--accent);box-shadow:0 8px 22px rgba(15,118,110,.12)}
+.fnd-rank{flex:none;width:38px;height:38px;border-radius:50%;background:var(--section-bg);color:var(--heading);font-weight:800;display:flex;align-items:center;justify-content:center}
+.is-top .fnd-rank{background:var(--accent);color:#fff}
+.fnd-res-body{flex:1;min-width:0}
+.fnd-res-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.fnd-res-head h3{margin:0;font-size:1.2rem}
+.fnd-res-head h3 a{text-decoration:none}
+.fnd-match{flex:none;text-align:center;line-height:1.1}
+.fnd-match b{display:block;font-size:1.4rem;color:var(--accent)}
+.fnd-match span{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.fnd-spons{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;color:#7a5400;background:#fff4d6;border-radius:999px;padding:2px 10px}
+.fnd-bar{height:7px;border-radius:999px;background:#e6ebf0;margin:10px 0}
+.fnd-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#22a05a,#0f766e)}
+.fnd-sum-line{margin:4px 0 10px;font-size:.92rem;color:var(--text-muted)}
+.fnd-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px}
+.fnd-h{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:4px}
+.fnd-good{color:#1d5a33}.fnd-warn{color:#8a5a00}
+.fnd-cols ul{margin:0;padding-left:1.1em;font-size:.88rem}
+.fnd-cols li{margin:.2em 0}
+.fnd-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.fnd-foot{text-align:center;margin-top:14px}
+@media(max-width:560px){.fnd-res{flex-direction:column;gap:10px}.fnd-card{padding:20px 16px}}
 /* ===== END DESIGN REFRESH ===== */

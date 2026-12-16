@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from stacker import stacker_page
 import homevis
+from finder import finder_page
 import re
 from pathlib import Path
 
@@ -978,6 +979,7 @@ if __name__ == "__main__":
     peptides_pages()
     tools_pages()
     stacker_page(ROOT, SITE, HEADER, FOOTER, nav, esc)
+    finder_page(ROOT, SITE, HEADER, FOOTER, nav, esc, SUPPLIERS, first_sentence, compound_options, ships_value)
     retrofit_nav_and_footer()
     print("analytics added to", inject_analytics(), "pages")
     print("built database/index.html, index.html and refreshed nav/footer")

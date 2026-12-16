@@ -269,6 +269,7 @@ def db_meter(s):
 
 def tools_section():
     cards = [
+        ("db", "#c2410c", "Supplier quiz", "Supplier finder", "Answer five quick questions about location, compounds, budget and documentation and get a ranked shortlist with the reasoning shown.", "/tools/supplier-finder/", "Take the quiz"),
         ("stack", "#7c3aed", "Research explorer", "Peptide Stack Explorer", "Drag compounds into a stack to see what each is studied for, where they overlap, the evidence level and what documentation to check.", "/tools/peptide-stack-explorer/", "Open the explorer"),
         ("scale", "#0f766e", "COA tool", "COA mass checker", "Enter the mass from a certificate of analysis and see which compound it matches, including oxidation and look-alike forms.", "/tools/coa-mass-check/", "Open the checker"),
     ]
