@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "suppliers": [
     {
       "slug": "veratis",
@@ -1579,6 +1579,33 @@
       "reviewed": "December 15, 2026",
       "sponsored": false,
       "cover": "/assets/supplier-nura-peptide.svg"
+    },
+    {
+      "slug": "g-tech-research",
+      "name": "G Tech Research",
+      "reviewUrl": "/suppliers/g-tech-research/",
+      "website": "https://gtechlabz.com/a/techsave/",
+      "affiliate": true,
+      "country": "US",
+      "locationLabel": "Los Angeles, California, United States (ships to the US and Canada only)",
+      "price": "unknown",
+      "priceLabel": "Prices hidden behind an eligibility gate; code TECHSAVE gives buy 2 get 1 free",
+      "coa": "gated",
+      "coaLabel": "Says every lot has a COA and a 99%+ HPLC specification; COA page and catalog sit behind an eligibility gate we did not pass",
+      "shipping": "UPS from Los Angeles to the US and Canada; free over $125 in the US; 1-2 business day processing",
+      "shipsOutsideUS": "unknown",
+      "compounds": [],
+      "compoundTags": [],
+      "bestFor": "US and Canadian buyers who are comfortable with a gated catalog and will verify each certificate themselves",
+      "discountCode": "TECHSAVE",
+      "summary": "A Los Angeles research-compound supplier that shows its catalog, prices and COA page only after an eligibility check, so we could review its policies but not its certificates. Its published policies cover US and Canadian shipping, a 7-day damaged-or-wrong-item remedy and no returns on opened product.",
+      "payments": [],
+      "orderedByUs": false,
+      "orderedNote": "",
+      "rating": 3,
+      "reviewed": "December 15, 2026",
+      "sponsored": false,
+      "cover": "/assets/supplier-g-tech-research.svg"
     }
   ]
 }

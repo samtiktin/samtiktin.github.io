@@ -67,7 +67,7 @@ def review_page(s, tpl_head_body, tpl_tail):
         desc = desc[:297].rstrip() + "..."
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": f"{name} Review", "description": desc,
           "datePublished": "2026-12-15", "dateModified": "2026-12-15", "mainEntityOfPage": SITE + url,
-          "about": {"@type": "Organization", "name": name, "url": s["site"]},
+          "about": {"@type": "Organization", "name": name, "url": s.get("base", s["site"])},
           "publisher": {"@type": "Organization", "name": "PeptideSuppliers.org", "url": SITE + "/"}}
     head = (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{esc(title)}</title>'
             f'<meta name="description" content="{esc(desc)}"><meta name="robots" content="index,follow"><link rel="canonical" href="{SITE}{url}">'
@@ -79,15 +79,21 @@ def review_page(s, tpl_head_body, tpl_tail):
     bullets = "".join(f"<li>{esc(b)}</li>" for b in s["bullets"])
     meta = "".join(f'<span class="meta-chip">{esc(m)}</span>' for m in s["meta"])
     site = esc(s["site"])
+    rel = "sponsored nofollow noopener noreferrer" if s.get("affiliate") else REL
     hero = (f'<main>\n<section class="page-hero"><div class="shell"><div class="page-hero-card"><div class="page-hero-grid"><div class="page-hero-copy reveal">'
             f'<div class="eyebrow">Supplier review</div><h1 class="page-title">{esc(name)} review <span class="stars">{stars(s["rating"])}</span></h1>'
             f'<p class="byline tiny muted">By the PeptideSuppliers.org editorial team &middot; <a href="/how-we-review-suppliers/">How we review</a></p>'
             f'<p>{esc(s["lede"])}</p><div class="meta-row">{chips}</div>'
-            f'<div class="button-row"><a class="button button-primary shop-link" href="{site}" target="_blank" rel="{REL}">Visit Supplier</a>'
+            f'<div class="button-row"><a class="button button-primary shop-link" href="{site}" target="_blank" rel="{rel}">Visit Supplier</a>'
             f'<a class="button button-ghost" href="/reviews/">Back to Reviews</a></div></div></div></div></div></section>\n')
     notice = (f'<section><div class="shell"><div class="notice reveal"><div class="kicker">How this review was made</div><h3>Public pages only &mdash; not ordered</h3>'
               f'<p>We read {esc(s["host"])} on {READ}: {esc(s["pages"])}. We have <strong>not</strong> placed an order, received product, or confirmed any report with a laboratory. '
               f'Everything below is what the company says and publishes, so check the current pages before ordering. Last updated {READ}.</p></div></div></section>\n')
+    aff = ""
+    if s.get("affiliate"):
+        aff = (f'<section><div class="shell"><div class="notice reveal"><div class="kicker">Affiliate link</div><h3>Referral link and code {esc(s["code"])}</h3>'
+               f'<p>The Visit buttons on this page use our referral link. Orders placed through it, and with discount code <strong>{esc(s["code"])}</strong>, may earn us a commission at no cost to you. '
+               f'The referral relationship did not change what this page says or the rating. See our <a href="/disclosure/">disclosure</a>.</p></div></div></section>\n')
     jump = ('<section><div class="shell"><div class="jump-nav reveal"><strong>Jump to</strong><div class="jump-links"><a href="#overview">Overview</a><a href="#testing">Testing and COAs</a>'
             '<a href="#catalog">Catalog</a><a href="#shipping">Shipping and policies</a><a href="#watch">What to watch</a><a href="#faq">Questions</a><a href="#verdict">Verdict</a></div></div></div></section>\n')
     overview = (f'<section id="overview"><div class="shell resource-grid"><article class="card reveal"><div class="kicker">{esc(s["so_k"])}</div><h3>{esc(s["so_t"])}</h3>'
@@ -104,7 +110,7 @@ def review_page(s, tpl_head_body, tpl_tail):
     faq = (f'<section id="faq"><div class="shell"><div class="section-head reveal"><div><h2>Questions</h2><p>Quick answers about {esc(name)}.</p></div></div>'
            f'<div class="resource-grid">{cards(s["faq"])}</div></div></section>\n')
     verdict = (f'<section id="verdict"><div class="shell resource-grid">{cards(s["verdict"])}</div></section>\n')
-    return head + tpl_head_body + hero + notice + jump + overview + testing + catalog + shipping + watch + faq + verdict + tpl_tail
+    return head + tpl_head_body + hero + aff + notice + jump + overview + testing + catalog + shipping + watch + faq + verdict + tpl_tail
 
 
 def main():
@@ -122,7 +128,7 @@ def main():
     for s in NEW:
         slug = s["slug"]
         rec = {
-            "slug": slug, "name": s["name"], "reviewUrl": f"/suppliers/{slug}/", "website": s["site"], "affiliate": False,
+            "slug": slug, "name": s["name"], "reviewUrl": f"/suppliers/{slug}/", "website": s["site"], "affiliate": bool(s.get("affiliate")),
             "country": s["country"], "locationLabel": s["loc"], "price": s["price"], "priceLabel": s["priceLabel"], "coa": s["coa"],
             "coaLabel": s["coaLabel"], "shipping": s["shipping"], "shipsOutsideUS": s["ships"], "compounds": s["compounds"],
             "compoundTags": s["tags"], "bestFor": s["bestFor"], "discountCode": s.get("code", ""), "summary": s["summary"],
@@ -148,7 +154,7 @@ def main():
             <p>{esc(first)} Reviewed from public pages, not ordered.</p>
             <ul class="review-list">{lis}</ul>
             <div class="button-row">
-              <a class="button button-primary shop-link" href="{esc(s["site"])}" target="_blank" rel="{REL}">Visit Site</a>
+              <a class="button button-primary shop-link" href="{esc(s["site"])}" target="_blank" rel="{"sponsored nofollow noopener noreferrer" if s.get("affiliate") else REL}">Visit Site</a>
               <a class="button button-ghost" href="/suppliers/{slug}/">Read Review</a>
             </div>
           </article>
