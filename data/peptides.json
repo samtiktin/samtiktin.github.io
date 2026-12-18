@@ -23,7 +23,7 @@
     },
     "veratis": {
       "name": "Veratis",
-      "base": "https://veratisbio.com/r/VBONUS?to=/shop/{h}",
+      "base": "https://veratisbio.com/shop/{h}?ref=VBONUS",
       "code": "VBONUS",
       "codeNote": "15% off with code VBONUS",
       "review": "/suppliers/veratis/"
