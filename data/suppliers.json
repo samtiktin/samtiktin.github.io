@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "suppliers": [
     {
       "slug": "veratis",
@@ -1606,6 +1606,52 @@
       "reviewed": "December 15, 2026",
       "sponsored": false,
       "cover": "/assets/supplier-g-tech-research.svg"
+    },
+    {
+      "slug": "mile-high-compounds",
+      "name": "Mile High Compounds",
+      "reviewUrl": "/suppliers/mile-high-compounds/",
+      "website": "https://milehighcompounds.is/go/club15/",
+      "affiliate": true,
+      "country": "US",
+      "locationLabel": "United States (says family owned in Colorado; orders ship from Scottsdale, Arizona)",
+      "price": "mid",
+      "priceLabel": "Publicly listed; code CLUB15 for 15% off; bulk discounts of 5-15%",
+      "coa": "strong",
+      "coaLabel": "15-test panel on new lots at named ISO 17025 labs (Vanguard, Ethos Analytics); 183 published batch COAs",
+      "shipping": "Same day before 2 PM MST Mon-Fri from Scottsdale, AZ; free FedEx 2 Day over $250; international orders ship DDP",
+      "shipsOutsideUS": true,
+      "compounds": [
+        "BPC-157",
+        "GHK-Cu",
+        "MOTS-c",
+        "Tesamorelin",
+        "NAD+",
+        "KLOW"
+      ],
+      "compoundTags": [
+        "BPC-157",
+        "GHK-Cu",
+        "MOTS-c",
+        "Tesamorelin",
+        "NAD+",
+        "KLOW blend",
+        "KPV"
+      ],
+      "bestFor": "Buyers who want a long test panel (residual solvents, TFA, USP <71> sterility) and named laboratories, and who will check the panel on the exact lot",
+      "discountCode": "CLUB15",
+      "summary": "A supplier that says new lots get a 15-test panel at named ISO 17025 laboratories, including residual solvents, residual TFA and a 14-day USP <71> sterility test, with 183 published batch COAs. It says it is family owned in Colorado but ships from Scottsdale, Arizona, and says the whole catalog is still moving to the full panel.",
+      "payments": [
+        "Cards",
+        "Apple Pay",
+        "Bank transfer"
+      ],
+      "orderedByUs": false,
+      "orderedNote": "",
+      "rating": 4,
+      "reviewed": "December 15, 2026",
+      "sponsored": false,
+      "cover": "/assets/supplier-mile-high-compounds.svg"
     }
   ]
 }
