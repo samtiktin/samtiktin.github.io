@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "suppliers": [
     {
       "slug": "veratis",
@@ -1652,6 +1652,56 @@
       "reviewed": "December 15, 2026",
       "sponsored": false,
       "cover": "/assets/supplier-mile-high-compounds.svg"
+    },
+    {
+      "slug": "pure-peptides-canada",
+      "name": "Pure Peptides Canada",
+      "reviewUrl": "/suppliers/pure-peptides-canada/",
+      "website": "https://purepeptidescanada.com/",
+      "affiliate": false,
+      "country": "CA",
+      "locationLabel": "Toronto, Ontario, Canada (also ships from Acheson, Alberta)",
+      "price": "mid",
+      "priceLabel": "Listed in CAD; most products roughly $50-$230 CAD; 10% off for crypto payment",
+      "coa": "strong",
+      "coaLabel": "Janoshik Analytical reports for 78 products by vial size and batch, each with a verification key",
+      "shipping": "Tracked express within Canada, 3-7 days, $25 CAD; free over $299 CAD",
+      "shipsOutsideUS": false,
+      "compounds": [
+        "BPC-157",
+        "TB-500",
+        "GHK-Cu",
+        "MOTS-c",
+        "KLOW",
+        "CJC-1295/Ipamorelin"
+      ],
+      "compoundTags": [
+        "BPC-157",
+        "TB-500",
+        "GHK-Cu",
+        "MOTS-c",
+        "Semaglutide",
+        "Tirzepatide",
+        "Retatrutide",
+        "CJC-1295/Ipamorelin",
+        "KLOW blend",
+        "Selank",
+        "Semax"
+      ],
+      "bestFor": "Canadian buyers who want CAD pricing, domestic tracked shipping and a public Janoshik report for each batch",
+      "discountCode": "",
+      "summary": "A Toronto supplier (since 2023) that prices in Canadian dollars, ships tracked from inside Canada and publishes Janoshik Analytical reports for 78 products by vial size and batch, each with a verification key. It accepts cards, Interac e-Transfer and crypto.",
+      "payments": [
+        "Cards",
+        "Interac e-Transfer",
+        "Crypto"
+      ],
+      "orderedByUs": false,
+      "orderedNote": "",
+      "rating": 4,
+      "reviewed": "December 15, 2026",
+      "sponsored": false,
+      "cover": "/assets/supplier-pure-peptides-canada.svg"
     }
   ]
 }
