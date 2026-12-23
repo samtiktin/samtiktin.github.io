@@ -2837,4 +2837,16 @@ th{background:var(--section-bg);font-weight:600}
 .fnd-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
 .fnd-foot{text-align:center;margin-top:14px}
 @media(max-width:560px){.fnd-res{flex-direction:column;gap:10px}.fnd-card{padding:20px 16px}}
+/* directory hub: roomier spacing */
+.vx-hub-sec{margin-bottom:64px;padding-top:8px}
+.vx-hub-sec h2{margin:0 0 26px;padding-bottom:12px;font-size:1.4rem}
+.vx-pgrid{gap:26px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.vx-pcard{padding:26px 24px;gap:12px;border-radius:14px}
+.vx-pcard-top{gap:14px}
+.vx-pcard-top span{margin:4px 0 10px}
+.vx-pcard p{line-height:1.6}
+.vx-pcard em{margin-top:14px}
+.vx-jumps{gap:12px;margin:22px 0 10px}
+.vx-jump{padding:8px 16px}
+.vx-hub-cta{margin:24px 0 0!important}
 /* ===== END DESIGN REFRESH ===== */
