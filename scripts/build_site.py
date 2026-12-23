@@ -266,7 +266,6 @@ def database_page():
           <label>Based in
             <select id="db-country"><option value="">Any</option><option value="US">United States</option><option value="UK">United Kingdom</option><option value="UAE">United Arab Emirates</option><option value="AU">Australia</option></select>
           </label>
-          <label class="db-check"><input type="checkbox" id="db-ordered"> Ordered &amp; received by us</label>
           <label class="db-check"><input type="checkbox" id="db-code"> Has a discount code</label>
           <label>Sort by
             <select id="db-sort"><option value="rating">Our rating (high to low)</option><option value="name">Name (A to Z)</option><option value="price">Price (low to high)</option></select>

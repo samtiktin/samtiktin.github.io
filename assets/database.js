@@ -10,7 +10,6 @@
     coa: document.getElementById("db-coa"),
     ships: document.getElementById("db-ships"),
     country: document.getElementById("db-country"),
-    ordered: document.getElementById("db-ordered"),
     code: document.getElementById("db-code"),
     sort: document.getElementById("db-sort")
   };
@@ -25,7 +24,6 @@
       var v = p.get(k);
       if (v) els[k].value = v;
     });
-    els.ordered.checked = p.get("ordered") === "1";
     els.code.checked = p.get("code") === "1";
   }
 
@@ -35,7 +33,6 @@
     ["compound", "price", "coa", "ships", "country"].forEach(function (k) {
       if (els[k].value) p.set(k, els[k].value);
     });
-    if (els.ordered.checked) p.set("ordered", "1");
     if (els.code.checked) p.set("code", "1");
     if (els.sort.value && els.sort.value !== "rating") p.set("sort", els.sort.value);
     var qs = p.toString();
@@ -56,7 +53,6 @@
     if (els.coa.value && d.coa !== els.coa.value) return false;
     if (els.ships.value && d.ships !== els.ships.value) return false;
     if (els.country.value && d.country !== els.country.value) return false;
-    if (els.ordered.checked && d.ordered !== "1") return false;
     if (els.code.checked && d.code !== "1") return false;
     return true;
   }
@@ -92,7 +88,6 @@
   document.getElementById("db-reset").addEventListener("click", function () {
     els.q.value = "";
     ["compound", "price", "coa", "ships", "country"].forEach(function (k) { els[k].value = ""; });
-    els.ordered.checked = false;
     els.code.checked = false;
     els.sort.value = "rating";
     update();

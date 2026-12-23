@@ -12,7 +12,7 @@
     { id: 'docs', q: 'How much does published documentation matter?', help: 'Certificates of analysis (COAs) show what was tested.', type: 'single',
       opts: [['must', 'Essential: only suppliers that publish COAs'], ['nice', 'Important: rank them higher'], ['any', 'Not a deciding factor']] },
     { id: 'extra', q: 'Anything else that helps?', help: 'Optional. Each one nudges the ranking.', type: 'multi',
-      opts: [['code', 'Has a discount code'], ['ordered', 'We placed an order with them'], ['cards', 'Accepts cards or Apple Pay / PayPal'], ['usbased', 'Based in the US']] }
+      opts: [['code', 'Has a discount code'], ['cards', 'Accepts cards or Apple Pay / PayPal'], ['usbased', 'Based in the US']] }
   ];
   STEPS[1].opts = D.compounds.map(function (c) { return [c, c]; });
 
@@ -57,7 +57,7 @@
 
   function score() {
     var wantsDocs = ans.docs === 'must' ? 1 : ans.docs === 'nice' ? 1 : 0.4;
-    var max = 40 + (ans.comp.length ? 25 : 0) + 20 * wantsDocs + (BUDGET[ans.budget] ? 15 : 0) + (ans.where === 'us' ? 5 : 0) + ans.extra.length * 4 + (ans.extra.indexOf('ordered') !== -1 ? 1 : 0);
+    var max = 40 + (ans.comp.length ? 25 : 0) + 20 * wantsDocs + (BUDGET[ans.budget] ? 15 : 0) + (ans.where === 'us' ? 5 : 0) + ans.extra.length * 4;
     var out = [], excluded = 0;
     D.suppliers.forEach(function (s) {
       var why = [], warn = [], pts = 0;
@@ -98,7 +98,6 @@
       }
       // extras
       if (ans.extra.indexOf('code') !== -1 && s.code) { pts += 4; why.push('Discount code ' + s.code); }
-      if (ans.extra.indexOf('ordered') !== -1 && s.ordered) { pts += 5; why.push('We ordered and received from them'); }
       if (ans.extra.indexOf('cards') !== -1 && cardsOk(s)) { pts += 4; why.push('Accepts cards or wallet payments'); }
       if (ans.extra.indexOf('usbased') !== -1 && s.country === 'US') { pts += 4; if (why.indexOf('Based in the US') === -1) why.push('Based in the US'); }
       if (!s.ordered) warn.push('Reviewed from public pages, not ordered');
