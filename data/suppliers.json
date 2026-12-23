@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "suppliers": [
     {
       "slug": "veratis",
@@ -1702,6 +1702,37 @@
       "reviewed": "December 15, 2026",
       "sponsored": false,
       "cover": "/assets/supplier-pure-peptides-canada.svg"
+    },
+    {
+      "slug": "rebirth-labs",
+      "name": "Rebirth Labs",
+      "reviewUrl": "/suppliers/rebirth-labs/",
+      "website": "https://rebirthlabs.org/",
+      "affiliate": false,
+      "country": "US",
+      "locationLabel": "United States (listed address: Bentonville, Arkansas)",
+      "price": "mid",
+      "priceLabel": "Promotional pricing: buy 1 get 1 free for new customers, 35% off for returning customers; bulk tiers to 55% off",
+      "coa": "strong",
+      "coaLabel": "COA library of 60 certificates across 45 compounds from an independent US laboratory; certificate linked on each product page",
+      "shipping": "Order by 4 PM ET ships same day by tracked FedEx 2-Day; free over $250",
+      "shipsOutsideUS": false,
+      "compounds": [],
+      "compoundTags": [],
+      "bestFor": "US buyers who want a published certificate for each lot and fast tracked shipping",
+      "discountCode": "",
+      "summary": "A US supplier of about 47 research compounds that says every lot is tested by an independent US laboratory and links the lot's certificate, plus a verify-with-the-lab link, on each product page. It ships same day by FedEx 2-Day and accepts cards, Apple Pay and Google Pay.",
+      "payments": [
+        "Cards",
+        "Apple Pay",
+        "Google Pay"
+      ],
+      "orderedByUs": false,
+      "orderedNote": "",
+      "rating": 4,
+      "reviewed": "December 15, 2026",
+      "sponsored": false,
+      "cover": "/assets/supplier-rebirth-labs.svg"
     }
   ]
 }
