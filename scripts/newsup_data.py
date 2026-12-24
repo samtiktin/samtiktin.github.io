@@ -669,7 +669,7 @@ SUPPLIERS = [
     # ------------------------------------------------------------------ Rebirth Labs
     dict(
         slug="rebirth-labs", name="Rebirth Labs", site="https://rebirthlabs.org/", host="rebirthlabs.org",
-        country="US", loc="United States (listed address: Bentonville, Arkansas)",
+        country="US", loc="Los Angeles, California (shipping policy); company address listed in Bentonville, Arkansas",
         price="mid", priceLabel="Promotional pricing: buy 1 get 1 free for new customers, 35% off for returning customers; bulk tiers to 55% off", coa="strong",
         coaLabel="COA library of 60 certificates across 45 compounds; Freedom Diagnostics named on product pages and certificates; lot, dates, per-vial purity and net content shown",
         shipping="Order by 4 PM ET ships same day by tracked FedEx 2-Day; free over $250",
@@ -694,18 +694,18 @@ SUPPLIERS = [
         ],
         catalog=[
             ("Range", "About 47 research compounds, including blends and a 3-compound product coded RB-3RT. We did not review the full catalog."),
-            ("Pricing", "Pricing is promotion-led: buy 1 get 1 free on a first order, 35% off every order for returning customers, 40% in the app, bulk tiers of 40-55% off from 10 units, and a monthly Build a Box at 50% off. List prices are not what you pay."),
+            ("Pricing", "Pricing is promotion-led: buy 1 get 1 free on a first order, 35% off every order for returning customers, 40% in the app, bulk tiers of 40-55% off from 10 units, and a monthly Build a Box at 50% off. A pricing page (updated December 23, 2026) now lists all 49 products and 70 sizes with today's price, and explains how the offers combine, shipping costs and payment methods."),
         ],
         ship=[
-            ("Shipping", "Orders placed before 4 PM Eastern, Monday to Saturday, ship the same day. The shipping policy says orders ship from the United States by FedEx 2-Day at a $15 flat rate, free on orders of $250 or more after discounts, and covers delays and lost, stolen or damaged packages."),
+            ("Shipping", "Orders placed before 4 PM Eastern, Monday to Saturday, ship the same day. The shipping policy says orders ship from Los Angeles, California by FedEx 2-Day at a $15 flat rate, free on orders of $250 or more after discounts, and covers delays and lost, stolen or damaged packages."),
             ("Subscription", "Build a Box ships the same 4 or 5 compounds monthly at 50% off, three months to start. Read the terms before subscribing."),
-            ("Payments", "Credit and debit cards, Apple Pay and Google Pay."),
+            ("Payments", "The shipping policy lists Visa and American Express credit and debit cards, Apple Pay and Google Pay."),
         ],
         watch=[
-            ("Heavy promotions", "Several overlapping discounts make regular prices hard to judge."),
+            ("Heavy promotions", "Several overlapping discounts make regular prices hard to judge, though the new pricing page lays them out in one place."),
             ("Subscription", "Build a Box has a three-month starting commitment."),
             ("Content far from label on some lots", "The library shows measured content well above the label on some entries, for example Adamax 5mg measured 7.38mg (+47.6%) and ARA-290 10mg +25.6%. Some entries also show fewer assays (4 rather than 6). Read the certificate for your lot."),
-            ("Location statements", "The site lists a Bentonville, Arkansas address and says orders ship from the United States by FedEx; it does not state the dispatch city."),
+            ("Two locations", "The company address is in Bentonville, Arkansas, while the shipping policy says orders ship from Los Angeles, California. Both are stated; check which applies to your order."),
         ],
         faq=[
             ("Which laboratory tests Rebirth Labs lots?", "Freedom Diagnostics, named on product pages and on the certificates we opened."),
@@ -719,6 +719,6 @@ SUPPLIERS = [
             ("Strengths", "A per-lot certificate library, verification links to the lab, same-day tracked shipping and mainstream payment options."),
             ("Caveats", "Overlapping promotions, a subscription option, some lots with content well above label, only one certificate opened by us and no hands-on check. We rate it 4 of 5."),
         ],
-        pages="the home page, COA library, a product page, one certificate and the shipping policy",
+        pages="the home page, COA library, a product page, one certificate, the shipping policy and the pricing page",
     ),
 ]
