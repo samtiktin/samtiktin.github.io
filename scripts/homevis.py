@@ -11,6 +11,7 @@ ICONS = {
     "pen": '<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m14 7 3 3"/>',
     "doc": '<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>',
     "scale": '<path d="M12 4v16"/><path d="M6 20h12"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0L5 7Z"/><path d="m19 7-3 7a3 3 0 0 0 6 0l-3-7Z"/>',
+    "book": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M19 19v2H6a2 2 0 0 1-2-2"/><path d="M9 8h6M9 12h6"/>',
     "box": '<path d="m3 8 9-5 9 5v8l-9 5-9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
 }
 
@@ -271,6 +272,7 @@ def tools_section():
     cards = [
         ("db", "#c2410c", "Supplier quiz", "Supplier finder", "Answer five quick questions about location, compounds, budget and documentation and get a ranked shortlist with the reasoning shown.", "/tools/supplier-finder/", "Take the quiz"),
         ("stack", "#7c3aed", "Research explorer", "Peptide Stack Explorer", "Drag compounds into a stack to see what each is studied for, where they overlap, the evidence level and what documentation to check.", "/tools/peptide-stack-explorer/", "Open the explorer"),
+        ("book", "#b45309", "Evidence checker", "Peptide Evidence Checker", "See how far research on each peptide has progressed: stage, FDA status, amount of human evidence and documented risks, with sources.", "/tools/peptide-evidence/", "Check a peptide"),
         ("scale", "#0f766e", "COA tool", "COA mass checker", "Enter the mass from a certificate of analysis and see which compound it matches, including oxidation and look-alike forms.", "/tools/coa-mass-check/", "Open the checker"),
     ]
     out = "".join(

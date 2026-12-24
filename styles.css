@@ -2849,4 +2849,49 @@ th{background:var(--section-bg);font-weight:600}
 .vx-jumps{gap:12px;margin:22px 0 10px}
 .vx-jump{padding:8px 16px}
 .vx-hub-cta{margin:24px 0 0!important}
+/* evidence checker */
+.ev-legend{text-align:center;margin-bottom:8px}
+.ev-lg{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 12px;padding:0}
+.ev-lg li{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}
+.ev-lg-n{flex:none;width:28px;height:28px;border-radius:50%;background:#0f766e;color:#fff;font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.ev-lg strong{display:block;font-size:.92rem;color:var(--heading)}
+.ev-lg span:not(.ev-lg-n){display:block;font-size:.78rem;color:var(--text-muted);line-height:1.35}
+.ev-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:center;margin-bottom:12px}
+.ev-controls label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.86rem;min-width:180px}
+.ev-count{text-align:center;color:var(--text-muted);margin:6px 0 24px}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
+.ev-card{display:flex;flex-direction:column;gap:12px;border:1px solid var(--border);border-top:5px solid #0f766e;border-radius:14px;background:#fff;padding:24px;scroll-margin-top:100px}
+.ev-card[hidden]{display:none}
+.ev-card.ev-hit{box-shadow:0 0 0 3px rgba(15,118,110,.35)}
+.ev-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ev-head h3{margin:0;font-size:1.2rem}
+.ev-cls{font-size:.8rem;color:var(--text-muted);margin-top:2px}
+.ev-ladder{display:inline-flex;gap:3px;align-items:flex-end;flex:none}
+.ev-step{display:block;width:12px;border-radius:3px;background:#e2e8f0;height:10px}
+.ev-step:nth-child(2){height:14px}.ev-step:nth-child(3){height:18px}.ev-step:nth-child(4){height:22px}.ev-step:nth-child(5){height:26px}.ev-step:nth-child(6){height:30px}
+.ev-step.on{background:#5eb5a9}.ev-step.cur{background:#0f766e}
+.ev-stagelab{font-size:.92rem;color:var(--heading)}
+.ev-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ev-fda{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
+.ev-fda-ok{background:#dcfce7;color:#166534}.ev-fda-mid{background:#fef3c7;color:#92400e}.ev-fda-no{background:#fee2e2;color:#991b1b}
+.ev-human{font-size:.8rem;color:var(--text-muted);display:inline-flex;gap:6px;align-items:center}
+.ev-dots{display:inline-flex;gap:3px}
+.ev-dot{width:9px;height:9px;border-radius:50%;background:#e2e8f0;display:inline-block}.ev-dot.on{background:#0f766e}
+.ev-evid,.ev-fdanote{margin:0;font-size:.9rem;line-height:1.6}
+.ev-risks{border-top:1px solid var(--border);padding-top:10px}
+.ev-risks summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--heading)}
+.ev-risks ul{margin:10px 0 0;padding-left:20px;font-size:.86rem;line-height:1.6}
+.ev-src{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--text-muted)}
+.ev-src a{color:#0f766e}
+.ev-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.76rem;color:var(--text-muted);margin-top:auto}
+.ev-guide{font-weight:700;color:#0f766e;text-decoration:none}
+.ev-empty{text-align:center;padding:30px}
+.ev-snap{margin-top:20px;border:1px solid var(--border);border-top:4px solid #0f766e;border-radius:12px;background:#fff;padding:16px 18px;text-align:center}
+.ev-snap-k{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#0f766e;margin-bottom:10px}
+.ev-snap-row{display:flex;flex-wrap:wrap;gap:18px 34px;justify-content:center;align-items:flex-start}
+.ev-snap-row>div{display:flex;flex-direction:column;gap:6px;align-items:center}
+.ev-snap-l{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+.ev-snap-row strong{font-size:.86rem}
+.ev-snap-link{display:inline-block;margin-top:12px;font-weight:700;font-size:.86rem;color:#0f766e;text-decoration:none}
+@media(max-width:640px){.ev-grid{grid-template-columns:1fr}.ev-controls label{min-width:100%}}
 /* ===== END DESIGN REFRESH ===== */

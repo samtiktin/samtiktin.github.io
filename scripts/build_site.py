@@ -12,6 +12,7 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from stacker import stacker_page
 import homevis
 from finder import finder_page
+import evidence
 import re
 from pathlib import Path
 
@@ -783,6 +784,7 @@ def peptides_pages():
             <img class="pep-hero-img" src="/assets/peptides/cover-{p["slug"]}.svg" alt="{esc(p["name"])} cover illustration" width="640" height="360">
           </div>
           {homevis.pep_feature(p, sup, REL_SP)}
+          {evidence.snapshot(p["slug"])}
         </div>
       </div>
     </section>
@@ -979,6 +981,7 @@ if __name__ == "__main__":
     tools_pages()
     stacker_page(ROOT, SITE, HEADER, FOOTER, nav, esc)
     finder_page(ROOT, SITE, HEADER, FOOTER, nav, esc, SUPPLIERS, first_sentence, compound_options, ships_value)
+    evidence.evidence_page(ROOT, SITE, HEADER, FOOTER, nav, esc, {p["slug"] for p in json.loads((ROOT / "data" / "peptides.json").read_text(encoding="utf-8"))["peptides"]})
     retrofit_nav_and_footer()
     print("analytics added to", inject_analytics(), "pages")
     print("built database/index.html, index.html and refreshed nav/footer")
