@@ -81,6 +81,11 @@ def nav(active):
     return NAV.format(**{k: (' class="active"' if k == active else "") for k in keys})
 
 
+def site_link(s, where):
+    """Visit-site URL for a placement; suppliers may define links.{home,database,listing} (e.g. UTM-tagged)."""
+    return (s.get("links") or {}).get(where) or s["website"]
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -147,7 +152,7 @@ def card(s):
             {pay}{reviewed}{code}
             <div class="button-row">
               <a class="button button-primary" href="{esc(s["reviewUrl"])}">Read review</a>
-              <a class="button button-ghost" href="{esc(s["website"])}" target="_blank" rel="{rel}">Visit site</a>
+              <a class="button button-ghost" href="{esc(site_link(s, "database"))}" target="_blank" rel="{rel}">Visit site</a>
             </div>
           </article>'''
 
@@ -167,7 +172,7 @@ def sponsored_slot():
         <div class="db-sponsored-label">Featured &middot; Sponsored</div>
         <h3>{esc(s["name"])}</h3>
         <p>{esc(first_sentence(s["summary"]))}</p>
-        <div class="button-row"><a class="button button-primary" href="{esc(s["website"])}" target="_blank" rel="sponsored nofollow noopener noreferrer">Visit site</a></div>
+        <div class="button-row"><a class="button button-primary" href="{esc(site_link(s, "database"))}" target="_blank" rel="sponsored nofollow noopener noreferrer">Visit site</a></div>
       </article>""")
     return "\n".join(cards)
 
@@ -312,7 +317,7 @@ def home_sponsored():
             <div class="db-sponsored-label">Featured &middot; Sponsored</div>
             <h3>{esc(s["name"])}</h3>
             <p>{esc(first_sentence(s["summary"]))}</p>
-            <div class="button-row"><a class="button button-primary" href="{esc(s["website"])}" target="_blank" rel="sponsored nofollow noopener noreferrer">Visit site</a><a class="button button-ghost" href="{esc(s["reviewUrl"])}">Read our review</a></div>
+            <div class="button-row"><a class="button button-primary" href="{esc(site_link(s, "home"))}" target="_blank" rel="sponsored nofollow noopener noreferrer">Visit site</a><a class="button button-ghost" href="{esc(s["reviewUrl"])}">Read our review</a></div>
           </article>''' for s in paid)
     return f'''    <section class="db-sponsored">
       <div class="shell">

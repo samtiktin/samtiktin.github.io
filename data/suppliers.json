@@ -741,7 +741,7 @@
       "price": "mid",
       "priceLabel": "Publicly listed",
       "coa": "strong",
-      "coaLabel": "Per-lot COAs for 14 tested lots, issued by Bioviridian Inc., with stated testing limits",
+      "coaLabel": "Per-lot COAs for 28 lots from Bioviridian, BTLabs and Krause Analytical (via Finnrick); reported purity 98.5% to above 99.9%; stated testing limits",
       "shipping": "US plus reviewed international orders to listed countries; ships from Phoenix, AZ, same-day before 2 PM MST",
       "shipsOutsideUS": true,
       "compounds": [
@@ -758,20 +758,27 @@
       ],
       "bestFor": "Buyers who want to check a specific lot's certificate before ordering",
       "discountCode": "",
-      "summary": "Purely Peptides LLC publishes lot-level COAs (identity, purity, content) for part of its catalog, but no sterility or endotoxin results. Payment via crypto, Zelle, Venmo, Cash App, PayPal; cards coming soon. Ships across the US and, after order review, to a listed set of countries. Reviewed from public pages, not ordered.",
+      "summary": "Purely Peptides LLC publishes lot-level COAs (identity, purity, content) for part of its catalog from three laboratories, but no sterility or endotoxin results. Payment via crypto, Zelle, Venmo, Cash App, Krak, Chime and PayPal; no card option listed. Ships across the US and, after order review, to a listed set of countries. Reviewed from public pages, not ordered.",
       "payments": [
         "Crypto",
         "Zelle",
         "Venmo",
         "Cash App",
+        "Krak",
+        "Chime",
         "PayPal"
       ],
       "orderedByUs": false,
       "orderedNote": "",
       "rating": 4,
-      "reviewed": "October 8, 2026",
+      "reviewed": "December 24, 2026",
       "sponsored": true,
-      "cover": "/assets/supplier-purely-peptides.svg"
+      "cover": "/assets/supplier-purely-peptides.svg",
+      "links": {
+        "home": "https://purelypeptides.org/?utm_source=peptidesuppliers&utm_medium=referral&utm_campaign=homepage",
+        "database": "https://purelypeptides.org/?utm_source=peptidesuppliers&utm_medium=referral&utm_campaign=database",
+        "listing": "https://purelypeptides.org/?utm_source=peptidesuppliers&utm_medium=referral&utm_campaign=listing"
+      }
     },
     {
       "slug": "ageless-peptides",
