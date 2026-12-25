@@ -723,10 +723,10 @@ SUPPLIERS = [
     ),
     # ------------------------------------------------------------------ Peptide Giants
     dict(
-        slug="peptide-giants", name="Peptide Giants", site="https://peptidegiants.com/?ref=peptidesuppliers", base="https://peptidegiants.com/", host="peptidegiants.com",
-        affiliate=True, code="PEPTIDESUPPLIERS",
+        slug="peptide-giants", name="Peptide Giants", site="https://peptidegiants.com/?ref=gsave", base="https://peptidegiants.com/", host="peptidegiants.com",
+        affiliate=True, code="GSAVE",
         country="US", loc="Tampa, Florida, United States (listed address is a unit at 5005 W Laurel St)",
-        price="unknown", priceLabel="Promotion-led: Christmas sale (to Dec 31) with Buy 2 Get 1 Free from $90 and 60% off carts of $250 or more; code PEPTIDESUPPLIERS gives 12% off", coa="strong",
+        price="unknown", priceLabel="Promotion-led: Christmas sale (to Dec 31) with Buy 2 Get 1 Free from $90 and 60% off carts of $250 or more; code GSAVE gives 12% off", coa="strong",
         coaLabel="140 published certificates for 51 products from Vanguard Laboratory and Janoshik Analytical; batch lookup by vial number; purity-focused table",
         shipping="US only; FedEx 2nd Day; orders by 6 PM ET Mon-Fri ship same day; free shipping over $150",
         ships=False,
@@ -737,7 +737,7 @@ SUPPLIERS = [
         rating=4, c1="#10261c", c2="#e8a317", tag="140 PUBLISHED COAs",
         summary="A Tampa, Florida supplier that publishes 140 certificates for 51 products from two named laboratories, Vanguard and Janoshik, with a batch-number lookup that matches the code on a vial. The table is purity-focused, about a quarter of the purity results are under 99%, and the store runs heavy discounts.",
         lede="Peptide Giants sells research peptides, blends and diluents and says every batch is tested by an independent laboratory. Its Lab Reports page lists 140 certificates for 51 products, each with a batch number, purity result, test date and laboratory (Vanguard Laboratory or Janoshik Analytical), and a lookup that takes the batch code printed on a vial, which starts with PG. Orders placed by 6 PM Eastern, Monday to Friday, ship the same day by FedEx 2nd Day from Tampa, and the store ships within the United States only.",
-        chips=["140 certificates, 2 named labs", "Batch lookup from the vial", "Code PEPTIDESUPPLIERS: 12% off"],
+        chips=["140 certificates, 2 named labs", "Batch lookup from the vial", "Code GSAVE: 12% off"],
         so_k="Why it stands out", so_t="A large, searchable certificate library tied to batch codes",
         so_p="Each certificate entry shows the product, batch number, purity, test date and laboratory, and links to the full report, so a buyer can match the code on a vial to its report. The page also states the distribution of results, including how many fall below 99%, rather than showing only the best figures.",
         bullets=["140 certificates for 51 products, searchable by product or batch", "Named laboratories: Vanguard Laboratory and Janoshik Analytical", "Reports include purity results of 99% or higher on 102 of 134 results; the rest are lower", "Same-day dispatch before 6 PM ET Monday to Friday; free shipping over $150", "30-day return window with refunds within 7 business days of inspection"],
@@ -765,7 +765,7 @@ SUPPLIERS = [
         ],
         faq=[
             ("Which laboratories test Peptide Giants batches?", "The Lab Reports page names Vanguard Laboratory and Janoshik Analytical."),
-            ("What does code PEPTIDESUPPLIERS do?", "Through our referral link, it gives 12% off. The supplier says checkout gives the customer the better of the sale and the code, and that we are credited either way."),
+            ("What does code GSAVE do?", "Through our referral link, it gives 12% off. The supplier says checkout gives the customer the better of the sale and the code, and that we are credited either way."),
             ("Does it ship outside the US?", "No. The shipping policy says it ships within the United States only."),
             ("Do you earn from this listing?", "Yes. The Visit links on this page are referral links, and we may earn a commission at no cost to you. The rating follows our standard method and is not changed by that. See our disclosure."),
             ("How do I check a batch?", "Find the PG batch code on the vial label, look it up on the Lab Reports page and open the certificate."),
