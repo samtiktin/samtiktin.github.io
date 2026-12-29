@@ -845,7 +845,11 @@
         ]
       ],
       "summary": "An investigational triple-receptor agonist from Eli Lilly, in late-stage clinical trials and not approved. Research vials sold under this name are not Lilly's product.",
-      "suppliers": {},
+      "suppliers": {
+        "iron": "glp-3",
+        "ngp": "glp-rt",
+        "veratis": "retatrutide-10mg"
+      },
       "related": [
         "tesamorelin",
         "mots-c"
@@ -879,7 +883,10 @@
         ]
       ],
       "summary": "A 28-residue acetylated peptide originally isolated from thymus tissue, studied in immune signalling. Approved as a drug in some other countries but not in the US.",
-      "suppliers": {},
+      "suppliers": {
+        "iron": "thymosin-alpha-1",
+        "ngp": "thymosin-a-1"
+      },
       "related": [
         "kpv",
         "ll-37"
