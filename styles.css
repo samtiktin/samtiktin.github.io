@@ -2895,3 +2895,13 @@ th{background:var(--section-bg);font-weight:600}
 .ev-snap-link{display:inline-block;margin-top:12px;font-weight:700;font-size:.86rem;color:#0f766e;text-decoration:none}
 @media(max-width:640px){.ev-grid{grid-template-columns:1fr}.ev-controls label{min-width:100%}}
 /* ===== END DESIGN REFRESH ===== */
+/* directory hub: big vials, no card chrome, info below */
+.vx-pgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:44px 28px}
+.vx-pcard,.vx-pcard:hover{background:transparent;border:0;box-shadow:none;padding:8px 6px;gap:10px;border-radius:0}
+.vx-pcard:hover{transform:none}
+.vx-pcard-top img{width:120px;height:200px;transition:transform .2s;filter:drop-shadow(0 10px 14px rgba(15,50,60,.18))}
+.vx-pcard:hover .vx-pcard-top img{transform:translateY(-6px) scale(1.04)}
+.vx-pcard:hover .vx-pcard-top strong{color:var(--gc)}
+.vx-pcard-top{gap:16px}
+.vx-pcard-top strong{font-size:1.15rem}
+.vx-pcard p{max-width:30ch}

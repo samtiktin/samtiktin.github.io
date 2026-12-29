@@ -155,7 +155,7 @@ def hub_body(ready, checklist_html):
         if not lst:
             continue
         cards = "".join(
-            f'''<a class="vx-pcard" href="/peptides/{p["slug"]}/"><div class="vx-pcard-top"><img src="/assets/peptides/vial-{p["slug"]}.svg" alt="" width="40" height="66" loading="lazy">
+            f'''<a class="vx-pcard" href="/peptides/{p["slug"]}/"><div class="vx-pcard-top"><img src="/assets/peptides/vial-{p["slug"]}.svg" alt="" width="120" height="200" loading="lazy">
 <div><strong>{_esc(p["name"])}</strong><span>{_esc(p["type"])}</span><i class="stk-badge stk-ev-{ANN[p["slug"]][1]}">{_esc(ANN[p["slug"]][2])}</i></div></div>
 <p>{_esc(ANN[p["slug"]][3])}</p><em>Read the guide &rarr;</em></a>'''
             for p in lst
