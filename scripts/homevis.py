@@ -328,7 +328,10 @@ def post_cta():
 
 def pep_feature(p, sup, rel):
     """One featured vendor shown at the top of each peptide page."""
-    for key in ("veratis", "iron", "vortex", "ngp"):
+    order = ("veratis", "iron", "vortex", "ngp")
+    if p.get("feature") in p["suppliers"]:
+        order = (p["feature"],)
+    for key in order:
         if key in p["suppliers"]:
             break
     else:
