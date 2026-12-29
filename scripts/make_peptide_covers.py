@@ -16,8 +16,14 @@ C = {
  "semax": ("Semax", "ACTH(4-10) analog", ["7 residues", "~814 Da"], "MEHFPGP", ("#1a2f4e", "#0f766e")),
  "selank": ("Selank", "Tuftsin analog", ["7 residues", "~752 Da"], "TKPRPGP", ("#142a46", "#2a8f9d")),
  "kpv": ("KPV", "alpha-MSH fragment", ["3 residues", "~342 Da"], "KPV", ("#3a2442", "#b0527a")),
+ "retatrutide": ("Retatrutide", "Triple incretin agonist", ["GIP / GLP-1 / glucagon", "Phase 3"], "", ("#0b2f4a", "#0369a1")),
+ "thymosin-alpha-1": ("Thymosin alpha-1", "Immune-modulating peptide", ["28 residues", "~3,108 Da"], "SDAAVDTSSEITTKDLKEKKEVVEEAEN", ("#3a1a1f", "#b91c1c")),
+ "ll-37": ("LL-37", "Human cathelicidin", ["37 residues", "~4,493 Da"], "LLGDFFRKSKEKIGKEFKRIVQRIKDFLRNLVPRTES", ("#3a1a22", "#c2410c")),
  "ss-31": ("SS-31", "Elamipretide", ["4 residues", "~640 Da"], "RYKF", ("#17284a", "#0d7c91")),
 }
+LAB = {"retatrutide": ("GIP receptor", "GLP-1 receptor", "Glucagon receptor")}
+
+
 def svg(slug):
     name, typ, chips, seq, (c1, c2) = C[slug]
     w, h = 640, 360
@@ -39,7 +45,7 @@ def svg(slug):
             parts.append(f'<circle cx="{cx}" cy="{cy}" r="13" fill="#fff" fill-opacity=".92"/><text x="{cx}" y="{cy+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="{c1}">{c}</text>')
     else:
         x = 40
-        for lab in ("Nicotinamide", "Ribose", "PP", "Ribose", "Adenine"):
+        for lab in LAB.get(slug, ("Nicotinamide", "Ribose", "PP", "Ribose", "Adenine")):
             wd = 40 + len(lab) * 7
             parts.append(f'<rect x="{x}" y="212" width="{wd}" height="40" rx="10" fill="#fff" fill-opacity=".92"/><text x="{x+wd/2}" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="{c1}">{lab}</text>')
             x += wd + 8

@@ -8,7 +8,7 @@ from evidence_data import P, VERIFIED, FDA_CAT2
 
 # First release: the 19 peptides that already have a guide page. The rest are researched and parked.
 LIVE = ["bpc-157", "tb-500", "ghk-cu", "tesamorelin", "ipamorelin", "cjc-1295", "mots-c", "nad", "semax", "selank", "kpv",
-        "ss-31", "pt-141", "melanotan-2", "epithalon", "dsip", "glutathione", "5-amino-1mq", "kisspeptin"]
+        "ss-31", "pt-141", "melanotan-2", "epithalon", "dsip", "glutathione", "5-amino-1mq", "kisspeptin", "retatrutide", "thymosin-alpha-1", "ll-37"]
 
 STAGES = {
     1: ("Lab only", "Cell or test-tube work only"),

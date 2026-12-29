@@ -820,6 +820,108 @@
       "h1": "KLOW blend: a research guide to the four-peptide blend and its documentation",
       "metaDesc": "A research overview of the KLOW peptide blend: what is usually in it, why blends are harder to document, how to read a COA, and suppliers that list it. Research use only.",
       "date": "2026-12-10"
+    },
+    {
+      "slug": "retatrutide",
+      "name": "Retatrutide",
+      "also": "LY3437943, GIP/GLP-1/glucagon triple agonist, sold as RT-3, GLP-3R or GLP-3RT",
+      "type": "Triple incretin receptor agonist",
+      "facts": [
+        [
+          "Class",
+          "GIP, GLP-1 and glucagon receptor agonist"
+        ],
+        [
+          "Length",
+          "About 39 amino acids with a fatty-acid side chain"
+        ],
+        [
+          "Approx. mass",
+          "about 4.7 kDa (check the certificate)"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "An investigational triple-receptor agonist from Eli Lilly, in late-stage clinical trials and not approved. Research vials sold under this name are not Lilly's product.",
+      "suppliers": {},
+      "related": [
+        "tesamorelin",
+        "mots-c"
+      ],
+      "title": "Retatrutide: Research Status and How to Read a Supplier's COA",
+      "h1": "Retatrutide: where the research stands and how to read its documentation",
+      "metaDesc": "A research overview of retatrutide: the triple-agonist mechanism, where Phase 3 trials stand, why vials sold as research chemicals are unapproved, and how to read a certificate of analysis. Research use only.",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "thymosin-alpha-1",
+      "name": "Thymosin alpha-1",
+      "also": "Ta1, thymalfasin, Zadaxin (approved in some other countries)",
+      "type": "Immune-modulating peptide",
+      "facts": [
+        [
+          "Length",
+          "28 amino acids, N-terminally acetylated"
+        ],
+        [
+          "Sequence",
+          "Ac-SDAAVDTSSEITTKDLKEKKEVVEEAEN"
+        ],
+        [
+          "Approx. mass",
+          "about 3,108 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "A 28-residue acetylated peptide originally isolated from thymus tissue, studied in immune signalling. Approved as a drug in some other countries but not in the US.",
+      "suppliers": {},
+      "related": [
+        "kpv",
+        "ll-37"
+      ],
+      "title": "Thymosin Alpha-1: What It Is and How to Read a Supplier's COA",
+      "h1": "Thymosin alpha-1: a research guide to the peptide and its documentation",
+      "metaDesc": "A research overview of thymosin alpha-1: its origin, immune-signalling research, regulatory position, how to read a certificate of analysis, and what to ask suppliers. Research use only.",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "ll-37",
+      "name": "LL-37",
+      "also": "human cathelicidin, hCAP18(104-140), CAP-18 fragment",
+      "type": "Antimicrobial host-defence peptide",
+      "facts": [
+        [
+          "Length",
+          "37 amino acids"
+        ],
+        [
+          "Sequence",
+          "LLGDFFRKSKEKIGKEFKRIVQRIKDFLRNLVPRTES"
+        ],
+        [
+          "Approx. mass",
+          "about 4,493 Da"
+        ],
+        [
+          "Typical form",
+          "Lyophilized powder"
+        ]
+      ],
+      "summary": "The only human cathelicidin: a cationic 37-residue host-defence peptide studied for antimicrobial and immune-signalling activity, mostly in cells and animals.",
+      "suppliers": {},
+      "related": [
+        "thymosin-alpha-1",
+        "kpv"
+      ],
+      "title": "LL-37: What It Is and How to Read a Supplier's COA",
+      "h1": "LL-37: a research guide to the human cathelicidin and its documentation",
+      "metaDesc": "A research overview of LL-37: the human cathelicidin, what the research reports, FDA's published safety concerns, how to read a certificate of analysis and what to ask suppliers. Research use only.",
+      "date": "2026-12-28"
     }
   ]
 }

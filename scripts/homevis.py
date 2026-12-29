@@ -74,7 +74,7 @@ def promise():
 '''
 
 
-COLORS = {"repair": "#0f766e", "gh": "#2563eb", "melano": "#c2410c", "mito": "#7c3aed", "neuro": "#be185d", "repro": "#b45309", "aging": "#4d7c0f"}
+COLORS = {"repair": "#0f766e", "gh": "#2563eb", "melano": "#c2410c", "mito": "#7c3aed", "neuro": "#be185d", "repro": "#b45309", "aging": "#4d7c0f", "metab": "#0369a1", "immune": "#b91c1c"}
 
 
 def areas(peptides):

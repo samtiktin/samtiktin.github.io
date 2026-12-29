@@ -759,8 +759,8 @@ def peptides_pages():
             <ol class="pep-toc">{toc}</ol>
           </div>
           <div class="pep-aside-card">
-            <div class="kicker">Suppliers that list {esc(p["name"])}</div>
-            <div class="pep-buy">{buy}</div>
+            <div class="kicker">{"Suppliers that list " + esc(p["name"]) if buy else "Find suppliers"}</div>
+            <div class="pep-buy">{buy or '<a class="button button-ghost" href="/database/">Search the supplier database</a>'}</div>
             <p class="tiny muted">Affiliate links; we may earn a commission at no cost to you. <a href="/disclosure/">Disclosure</a>. Research use only.</p>
           </div>
         </aside>'''

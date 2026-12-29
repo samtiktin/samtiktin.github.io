@@ -9,6 +9,8 @@ GROUPS = [
     ("neuro", "Neuropeptides and stress"),
     ("repro", "Reproductive signalling"),
     ("aging", "Ageing and telomere biology"),
+    ("metab", "Metabolic and incretin signalling"),
+    ("immune", "Immune and host defence"),
 ]
 
 # evidence categories: drug = a prescription/approved analog exists; clinical = human research or development program;
@@ -34,6 +36,9 @@ ANN = {
     "selank": ("neuro", "pre", "Studied mainly in Russia", "A tuftsin analog studied for immune and anxiety-related signalling.", "Mass about 751.9 Da; plain versus N-acetyl form."),
     "dsip": ("neuro", "pre", "Evidence mixed; mechanism unresolved", "A 1970s-discovered sleep-related peptide whose mechanism remains unresolved.", "Mass about 848.8 Da; tryptophan oxidation peaks."),
     "kisspeptin": ("repro", "clinical", "Academic human studies; not approved", "KISS1R signalling and the neurons that control gonadotropin-releasing hormone.", "Mass about 1,302.4 Da; which kisspeptin fragment and an amide ending."),
+    "retatrutide": ("metab", "clinical", "Phase 3; not yet approved", "Combined GIP, GLP-1 and glucagon receptor signalling; in late-stage sponsor trials. Research vials are not the manufacturer's product.", "Mass about 4.7 kDa, measured content and whether the label uses a code name."),
+    "thymosin-alpha-1": ("immune", "clinical", "Approved abroad; not in the US", "Immune signalling, including toll-like receptor pathways in dendritic cells; studied in infection and cancer settings with mixed results.", "Mass about 3,108.3 Da and the N-terminal acetyl group."),
+    "ll-37": ("immune", "clinical", "Early human studies; mostly preclinical", "The human cathelicidin host-defence peptide: antimicrobial, immune-signalling and wound-biology studies.", "Mass about 4,493.3 Da; very basic, so counter-ion and content matter."),
     "epithalon": ("aging", "pre", "Cell and animal; no human trials", "Telomerase and ageing biology in cells and rodents, mostly from one research network.", "Mass about 390.4 Da; look for iso-aspartate impurities."),
 }
 

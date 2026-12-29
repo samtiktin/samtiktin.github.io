@@ -2630,7 +2630,7 @@ th{background:var(--section-bg);font-weight:600}
 .stk-dot.stk-ev-drug{background:#3b82f6}.stk-dot.stk-ev-clinical{background:#22a05a}.stk-dot.stk-ev-pre{background:#f0a21a}.stk-dot.stk-ev-basic{background:#8b99a8}.stk-dot.stk-ev-none{background:#e05a50}
 .stk-bar .stk-ev-drug{background:#cfe0ff}.stk-bar .stk-ev-clinical{background:#c9ecd6}.stk-bar .stk-ev-pre{background:#fde3ad}.stk-bar .stk-ev-basic{background:#dde3ea}.stk-bar .stk-ev-none{background:#f9cdc9}
 /* ===== visual refresh v2: shared components + home ===== */
-:root{--c-repair:#0f766e;--c-gh:#2563eb;--c-melano:#c2410c;--c-mito:#7c3aed;--c-neuro:#be185d;--c-repro:#b45309;--c-aging:#4d7c0f}
+:root{--c-repair:#0f766e;--c-gh:#2563eb;--c-melano:#c2410c;--c-mito:#7c3aed;--c-neuro:#be185d;--c-repro:#b45309;--c-aging:#4d7c0f;--c-metab:#0369a1;--c-immune:#b91c1c}
 .vx-ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--gc) 12%,#fff);color:var(--gc);flex:none}
 .vx-hero{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(220px,1fr);gap:28px;align-items:center;background:linear-gradient(135deg,#f3faf9 0%,#fff 60%)!important}
 .vx-hero-main .page-title{max-width:none}
